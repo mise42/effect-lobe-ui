@@ -1,0 +1,74 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'mise42/effect-lobe-ui' && !github.event.repository.private &&
+      (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.version.outputs.channel }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Expected v$version" >&2
+            exit 1
+          fi
+          channel=latest
+          if [[ "$version" == *-* ]]; then channel=next; fi
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288 # v5
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run pack:ready
+      - run: pnpm run test:package release/*/*.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: npm-package
+          path: release/*/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: npm-package
+          path: release
+      - env:
+          CHANNEL: ${{ needs.build.outputs.channel }}
+        run: |
+          shopt -s globstar nullglob
+          packages=(release/**/*.tgz)
+          [[ ${#packages[@]} == 1 ]]
+          npm publish "${packages[0]}" --ignore-scripts --access public --provenance --tag "$CHANNEL"

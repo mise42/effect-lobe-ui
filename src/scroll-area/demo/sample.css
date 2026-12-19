@@ -1,0 +1,19 @@
+.panel {
+  height: 156px;
+  border: 1px solid var(--lobe-color-border);
+  border-radius: 10px;
+}
+.panel .sample {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+#both .sample {
+  grid-template-columns: repeat(10, 104px);
+}
+.sample > div {
+  padding: 8px 12px;
+  background: var(--lobe-color-fill-tertiary);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}

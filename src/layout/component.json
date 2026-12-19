@@ -1,0 +1,6 @@
+{
+  "title": "布局",
+  "order": 10,
+  "exports": ["Flexbox", "Center", "Text", "Block", "PageHeader"],
+  "upstream": { "PageHeader": "dashboard/PageHeader" }
+}

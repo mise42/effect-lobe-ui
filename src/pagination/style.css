@@ -1,0 +1,95 @@
+/* Pagination overrides and top-layer popover reset, paired with Lobe 6.31 StyleX classes. */
+
+.el-pagination :is(.lobe-pagination__prev, .lobe-pagination__next, .lobe-pagination__item, .lobe-pagination__go) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.el-pagination .lobe-pagination__size-wrap {
+  display: contents;
+}
+
+.el-pagination .lobe-pagination__size-changer {
+  width: auto;
+}
+
+.el-pagination .lobe-pagination__size-changer .lobe-select__value {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.lobe-pagination-select-positioner {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lobe-pagination-select-popup {
+  min-width: max(108px, var(--anchor-width));
+}
+
+.lobe-pagination-select-item[data-highlighted],
+.lobe-pagination-select-item:focus-visible {
+  background-color: var(--lobe-color-fill-tertiary);
+}
+
+/* Match Lobe dark mode: outlined Select trigger switches to filled appearance. */
+:where([data-theme='dark']) .el-pagination .lobe-pagination__size-changer {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-tertiary);
+}
+
+:where([data-theme='dark']) .el-pagination
+  .lobe-pagination__size-changer:hover:not([data-disabled], [data-popup-open], [aria-expanded='true']) {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-secondary);
+}
+
+:where([data-theme='dark']) .el-pagination
+  .lobe-pagination__size-changer:not([data-disabled]):is([data-popup-open], [aria-expanded='true']) {
+  background-color: var(--lobe-color-fill-secondary);
+}
+
+:where([data-theme='dark']) .el-pagination .lobe-pagination__size-changer[data-disabled] {
+  background-color: color-mix(in srgb, var(--lobe-color-fill-tertiary) 55%, transparent);
+}
+
+/* Match Lobe responsive xs breakpoint (< 576px) when `responsive` is set without an explicit `size`. */
+@media (max-width: 575px) {
+  .lobe-pagination[data-responsive] .lobe-pagination__prev,
+  .lobe-pagination[data-responsive] .lobe-pagination__next,
+  .lobe-pagination[data-responsive] .lobe-pagination__item,
+  .lobe-pagination[data-responsive] .lobe-pagination__go {
+    min-width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .lobe-pagination[data-responsive] .lobe-pagination__jump {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lobe-pagination[data-responsive] .lobe-pagination__prev svg,
+  .lobe-pagination[data-responsive] .lobe-pagination__next svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .lobe-pagination[data-responsive] .lobe-pagination__size-changer {
+    min-height: 24px;
+    padding-block: 0;
+    padding-inline: 8px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .lobe-pagination[data-responsive] .lobe-pagination__jumper-input {
+    min-height: 24px;
+    padding-inline: 8px;
+    border-radius: var(--lobe-border-radius-sm);
+    font-size: 12px;
+  }
+}

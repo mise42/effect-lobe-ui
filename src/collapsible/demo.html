@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Collapsible Lab · Lobe UI × Effect</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        Collapsible Lab
+        <button id="theme" aria-label="Dark mode" aria-pressed="false"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>修改名称，再收起并展开面板，比较输入内容是否保留。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Collapsible</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="remove">
+          <h2><small>01</small>收起卸载</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="keep">
+          <h2><small>02</small>保留内容</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+.el-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+.el-action-group[data-horizontal='false'] {
+  flex-direction: column;
+}
+.el-action-group .el-action-icon[data-danger] {
+  color: color-mix(in srgb, var(--lobe-color-error) 66%, transparent);
+}
+.el-action-group .el-action-icon[data-danger]:hover {
+  color: var(--lobe-color-error);
+}
+.el-action-group [aria-busy='true'] svg {
+  animation: el-icon-spin 1s linear infinite;
+}
+.el-action-menu .choice-item[data-disabled] {
+  color: var(--lobe-color-text-disabled);
+  cursor: not-allowed;
+}

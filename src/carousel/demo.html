@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carousel Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      .panel {
+        display: grid;
+        place-items: center;
+        height: 84px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .lobe-carousel__slide:nth-child(2) .panel {
+        background: color-mix(in srgb, #09af86 16%, var(--panel));
+        color: var(--lobe-color-text);
+      }
+      .lobe-carousel__slide:nth-child(3) .panel {
+        background: color-mix(in srgb, #ed9c40 18%, var(--panel));
+        color: var(--lobe-color-text);
+      }
+      #Controlled .lobe-carousel__slide:nth-child(2) .panel {
+        height: 120px;
+      }
+      #Scroll .panel {
+        width: 280px;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+        color: var(--quiet);
+        font-size: 12px;
+      }
+      .tools button {
+        color: var(--accent);
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        padding: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        Carousel Lab <small>Slides and scroll</small><button id="theme" aria-pressed="false">Dark</button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Swipe or use Tab and Enter to change slides. Hover to pause autoplay.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Example</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0 · Effect 4.2.1</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

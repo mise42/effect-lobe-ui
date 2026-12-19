@@ -1,0 +1,39 @@
+/* SearchBar, matched to @lobehub/ui 6.31.0. */
+
+.el-search .lobe-input__prefix {
+  color: var(--lobe-color-text-placeholder);
+  margin-right: 4px;
+}
+
+.lobe-search-bar__input > .lobe-input__prefix .el-icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lobe-search-bar[data-loading] .lobe-input__prefix .el-icon {
+  animation: el-icon-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobe-search-bar[data-loading] .lobe-input__prefix .el-icon {
+    animation: none;
+  }
+}
+
+.el-search .lobe-search-bar__input[data-size='small'] {
+  min-height: 24px;
+  padding-inline: 8px;
+  border-radius: var(--lobe-border-radius-sm);
+  font-size: 12px;
+}
+
+.el-search .lobe-search-bar__input[data-variant='borderless'] {
+  border-color: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.el-search .lobe-search-bar__short-key {
+  pointer-events: none;
+}

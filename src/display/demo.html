@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modal · Table · Effect UI</title>
+    <style>
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      p:has(output) {
+        margin: 10px 0;
+        color: var(--lobe-color-text-secondary);
+      }
+      article p {
+        margin: 10px 0;
+      }
+      article h2 {
+        font-size: 18px;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>Modal · Table · Effect UI <button id="theme">切换主题</button></header>
+      <h1>嵌套对话框</h1>
+      <div id="example"></div>
+      <h1>受控确认</h1>
+      <div id="controlled"></div>
+      <h1 id="rows">行展开与独立链接</h1>
+      <div id="records"></div>
+    </main>
+    <script type="module" src="./demo/modal.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+/* Keep the hover target continuous across the card's 6px margin. */
+.effect-citation .lobe-citation__card::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0 100%;
+}

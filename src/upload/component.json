@@ -1,0 +1,5 @@
+{
+  "title": "文件选择与拖放",
+  "exports": ["Upload", "UploadDragger"],
+  "types": ["UploadProps", "UploadChangeInfo"]
+}

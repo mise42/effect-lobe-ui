@@ -1,0 +1,5 @@
+{
+  "title": "个人资料卡片",
+  "exports": ["ProfileCard"],
+  "types": ["ProfileCardProps", "ProfileStat"]
+}

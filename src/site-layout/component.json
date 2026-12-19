@@ -1,0 +1,5 @@
+{
+  "title": "自适应网格、页头与菜单",
+  "exports": ["Grid", "Header", "Burger"],
+  "types": ["GridOptions", "HeaderOptions", "BurgerItem", "BurgerOptions"]
+}

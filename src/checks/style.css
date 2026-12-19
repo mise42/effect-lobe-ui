@@ -1,0 +1,301 @@
+/* Checkbox, Radio and Switch: Lobe 6.31 es/{Checkbox,Radio,Switch}/style.mjs, resolved by hand. */
+.lobe-checks-box,
+.lobe-checks-radio {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lobe-color-border-secondary);
+  border-radius: 4px;
+  outline: none;
+  color: var(--lobe-color-bg-layout);
+  background-color: var(--lobe-color-bg-container);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--lobe-motion-ease-out),
+    border-color 0.15s var(--lobe-motion-ease-out);
+}
+
+.lobe-checks-box[data-shape='circle'],
+.lobe-checks-radio {
+  border-radius: 50%;
+}
+
+.lobe-checks-box:hover:not([data-disabled], [data-checked], [data-indeterminate]),
+.lobe-checks-radio:hover:not([data-disabled], [data-checked]) {
+  border-color: var(--lobe-color-border);
+}
+
+.lobe-checks-box:is([data-checked], [data-indeterminate]):not([data-disabled]),
+.lobe-checks-radio[data-checked]:not([data-disabled]) {
+  border-color: var(--lobe-color-primary);
+  background-color: var(--lobe-color-primary);
+}
+
+.lobe-checks-box[data-disabled],
+.lobe-checks-radio[data-disabled] {
+  border-color: var(--lobe-color-fill);
+  background-color: var(--lobe-color-fill);
+  color: var(--lobe-color-text);
+  cursor: not-allowed;
+  opacity: 0.25;
+}
+
+.lobe-checks-box:focus-visible,
+.lobe-checks-radio:focus-visible,
+.lobe-checks-switch:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+
+/* Clicks must land on the button itself: Firefox lets the wrapping label click it again from a glyph. */
+.lobe-checks-indicator,
+.lobe-checks-dot {
+  pointer-events: none;
+}
+
+.lobe-checks-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lobe-checks-glyph {
+  flex: none;
+  transform: scale(0.75);
+}
+
+.lobe-checks-box[data-shape='circle'] .lobe-checks-glyph {
+  transform: scale(0.66);
+}
+
+.lobe-checks-dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Label wrapper shared by a labelled checkbox and each radio. */
+.lobe-checks-item {
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--lobe-color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.lobe-checks-item[data-radio] {
+  align-items: center;
+}
+
+.lobe-checks-item[data-disabled] {
+  cursor: not-allowed;
+}
+
+.lobe-checks-item[data-disabled] .lobe-checks-text {
+  color: var(--lobe-color-text-description);
+}
+
+.lobe-checks-control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 1lh;
+}
+
+.lobe-checks-group,
+.lobe-checks-radio-group {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 12px;
+}
+
+.lobe-checks-group[data-horizontal='false'],
+.lobe-checks-radio-group[data-horizontal='false'] {
+  flex-direction: column;
+}
+
+.lobe-checks-radio-field {
+  min-width: 0;
+}
+
+.lobe-checks-radio-label {
+  margin-bottom: 4px;
+  color: var(--lobe-color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.lobe-checks-radio-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.lobe-checks-radio-description {
+  color: var(--lobe-color-text-description);
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+/* Switch */
+.lobe-checks-switch {
+  --lobe-checks-switch-x: 14px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  width: 36px;
+  min-width: 36px;
+  height: 22px;
+  padding: 2px;
+  border: 0;
+  border-radius: 100px;
+  outline: none;
+  overflow: hidden;
+  background-color: var(--lobe-color-fill-secondary);
+  box-shadow: inset 0 1.5px 2px #00000014;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.2s var(--lobe-motion-ease-out),
+    box-shadow 0.2s var(--lobe-motion-ease-out);
+}
+
+.lobe-checks-switch[data-size='small'] {
+  --lobe-checks-switch-x: 12px;
+
+  width: 28px;
+  min-width: 28px;
+  height: 16px;
+}
+
+.lobe-checks-switch:hover:not([data-disabled]) {
+  background-color: var(--lobe-color-fill);
+}
+
+.lobe-checks-switch[data-checked] {
+  background-color: var(--lobe-color-primary);
+  box-shadow: inset 0 1.5px 3px #0000002e;
+}
+
+.lobe-checks-switch[data-checked]:hover:not([data-disabled]) {
+  background-color: var(--lobe-color-primary-hover);
+}
+
+.lobe-checks-switch[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.lobe-checks-switch-thumb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--lobe-color-bg-container);
+  box-shadow:
+    0 0 0 0.5px #0000000a,
+    0 1px 1px #0000000f,
+    0 3px 8px #001e5029;
+  transition:
+    transform 0.2s var(--lobe-motion-ease-out),
+    box-shadow 0.2s var(--lobe-motion-ease-out);
+}
+
+.lobe-checks-switch[data-size='small'] .lobe-checks-switch-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.lobe-checks-switch[data-checked] .lobe-checks-switch-thumb {
+  transform: translateX(var(--lobe-checks-switch-x));
+}
+
+[dir='rtl'] .lobe-checks-switch[data-checked] .lobe-checks-switch-thumb {
+  transform: translateX(calc(-1 * var(--lobe-checks-switch-x)));
+}
+
+.lobe-checks-switch:hover:not([data-disabled]) .lobe-checks-switch-thumb {
+  box-shadow:
+    0 0 0 0.5px #0000000a,
+    0 1px 1px #00000014,
+    0 6px 14px #001e503d;
+}
+
+.lobe-checks-switch[data-disabled] .lobe-checks-switch-thumb {
+  box-shadow: none;
+}
+
+.lobe-checks-spinner {
+  color: var(--lobe-color-primary);
+  animation: lobe-checks-spin 1s linear infinite;
+}
+
+@keyframes lobe-checks-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobe-checks-box,
+  .lobe-checks-radio,
+  .lobe-checks-switch,
+  .lobe-checks-switch-thumb {
+    transition-duration: 0s;
+  }
+
+  .lobe-checks-spinner {
+    animation-duration: 0s;
+  }
+}
+
+.lobe-checks-switch-field {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.lobe-checks-switch-field-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lobe-checks-switch-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--lobe-color-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+  user-select: none;
+}
+
+.lobe-checks-switch-description {
+  margin: 0;
+  color: var(--lobe-color-text-description);
+  font-size: 12px;
+  line-height: 1.5;
+}

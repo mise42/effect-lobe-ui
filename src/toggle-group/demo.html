@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToggleGroup Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      #matrix output {
+        display: block;
+        margin-top: 8px;
+        color: var(--quiet);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>ToggleGroup Lab <button id="theme" aria-pressed="false">Dark</button></header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Use ← and → to move focus, then Space or Enter to toggle.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Selection</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

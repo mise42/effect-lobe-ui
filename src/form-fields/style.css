@@ -1,0 +1,32 @@
+.effect-form-title,
+.effect-form-title-text,
+.effect-form-title-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.effect-form-title-content {
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-theme='dark'] .effect-form-filled {
+  background-color: var(--lobe-color-bg-layout);
+}
+[data-theme='dark'] .effect-form-filled-body {
+  box-shadow: none;
+}
+.effect-lobe-form .effect-form-boxed-body {
+  padding-block: 0;
+}
+@media (max-width: 575px) {
+  .effect-form-auto {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .effect-form-auto > .effect-form-control {
+    align-items: stretch;
+    width: 100%;
+  }
+}

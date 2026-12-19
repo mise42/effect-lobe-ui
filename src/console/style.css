@@ -1,0 +1,33 @@
+[data-theme='dark'] .el-auth[data-background='grid'] {
+  --lobe-auth-grid-line: var(--lobe-color-border-secondary);
+}
+[data-theme='dark'] .el-console-workspace {
+  background-color: var(--lobe-color-bg-container);
+}
+.el-auth .el-auth-title {
+  margin: 0;
+  font-size: var(--lobe-font-size-heading-3);
+  line-height: var(--lobe-line-height-heading-3);
+}
+.el-console[hidden] {
+  display: none;
+}
+.el-console-nav {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.lobe-drawer-body:has(> .el-console-drawer) {
+  padding: 0;
+  height: 100%;
+}
+.el-console-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-console > aside,
+  .el-console-nav [aria-hidden] {
+    transition: none;
+  }
+}

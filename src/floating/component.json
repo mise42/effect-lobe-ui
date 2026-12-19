@@ -1,0 +1,5 @@
+{
+  "title": "浮动面板与底部滑板",
+  "exports": ["FloatingPanel", "FloatingSheet"],
+  "types": ["FloatingPanelPlacement", "FloatingPanelOffset", "FloatingPanelProps", "FloatingSheetProps"]
+}

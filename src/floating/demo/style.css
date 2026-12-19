@@ -1,0 +1,23 @@
+.floating-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.floating-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 320px;
+  margin: 18px 0;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.floating-copy {
+  padding: 16px;
+  color: var(--lobe-color-text-secondary);
+}
+.floating-stage + output {
+  color: var(--quiet);
+  font-size: 12px;
+}

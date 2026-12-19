@@ -1,0 +1,170 @@
+/*
+ * Text, Block and PageHeader from Lobe UI 6.31.0, written out from its compiled StyleX rules.
+ * Flexbox needs no rules here: it uses `.lobe-flex` from Lobe's theme.css.
+ * The sublayer sits under Lobe's own `lobe-ui` rules, as StyleX's atomic layers do, so stable
+ * class rules such as `.lobe-dashboard-page-header__title` still win.
+ */
+@layer lobe-ui.effect-layout {
+  .effect-text {
+    color: var(--lobe-color-text);
+  }
+  .effect-text[data-as='h1'] {
+    font-size: calc(var(--lobe-font-size) * 2.5);
+  }
+  .effect-text[data-as='h2'] {
+    font-size: calc(var(--lobe-font-size) * 2);
+  }
+  .effect-text[data-as='h3'] {
+    font-size: calc(var(--lobe-font-size) * 1.5);
+  }
+  .effect-text[data-as='h4'] {
+    font-size: calc(var(--lobe-font-size) * 1.25);
+  }
+  .effect-text[data-as='h5'] {
+    font-size: var(--lobe-font-size);
+  }
+  .effect-text[data-as^='h'],
+  .effect-text[data-strong] {
+    font-weight: bold;
+  }
+  .effect-text[data-as^='h'] {
+    line-height: 1.25;
+  }
+  .effect-text[data-as='p'] {
+    margin-block: 0;
+  }
+  .effect-text[data-code] {
+    font-family: var(--lobe-font-family-code);
+  }
+  .effect-text[data-delete] {
+    text-decoration: line-through;
+  }
+  .effect-text[data-underline] {
+    text-decoration: underline;
+  }
+  .effect-text[data-italic] {
+    font-style: italic;
+  }
+  /* Same order as Lobe's style array: disabled, mark, shiny, then the type colour. */
+  .effect-text[data-disabled] {
+    cursor: not-allowed;
+    color: var(--lobe-color-text-disabled);
+  }
+  .effect-text[data-mark] {
+    color: #000;
+    background-color: var(--lobe-yellow);
+  }
+  .effect-text.lobe-text-shiny {
+    --shiny-color: var(--lobe-color-text);
+    --shiny-duration: 1.5s;
+    user-select: none;
+    color: var(--shiny-rest-color, color-mix(in srgb, var(--shiny-color) 28%, transparent));
+    background-image: linear-gradient(120deg, transparent 25%, var(--shiny-color) 50%, transparent 75%);
+    background-size: 200% 100%;
+    background-clip: text;
+    animation: effect-text-shiny var(--shiny-duration) linear infinite;
+  }
+  .effect-text[data-type='secondary'] {
+    color: var(--lobe-color-text-description);
+  }
+  .effect-text[data-type='success'] {
+    color: var(--lobe-color-success);
+  }
+  .effect-text[data-type='warning'] {
+    color: var(--lobe-color-warning);
+  }
+  .effect-text[data-type='danger'] {
+    color: var(--lobe-color-error);
+  }
+  .effect-text[data-type='info'] {
+    color: var(--lobe-color-info);
+  }
+  .effect-text.effect-text-ellipsis,
+  .effect-text.effect-text-ellipsis-multi {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .effect-text.effect-text-ellipsis {
+    white-space: nowrap;
+  }
+  .effect-text.effect-text-ellipsis-multi {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+  }
+
+  .effect-block {
+    position: relative;
+    border-radius: var(--lobe-border-radius);
+    background-color: var(--lobe-color-fill-tertiary);
+  }
+  .effect-block[data-variant='outlined'] {
+    border: 1px solid var(--lobe-color-fill-secondary);
+    background-color: var(--lobe-outlined-bg, var(--lobe-color-bg-container));
+  }
+  .effect-block[data-variant='borderless'] {
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .effect-block[data-clickable] {
+    cursor: pointer;
+  }
+  .effect-block[data-clickable][data-variant='filled']:hover {
+    background-color: var(--lobe-color-fill-secondary);
+  }
+  .effect-block[data-clickable][data-variant='outlined']:hover {
+    border-color: var(--lobe-color-fill);
+  }
+  .effect-block[data-clickable][data-variant='borderless']:hover {
+    background-color: var(--lobe-color-fill-tertiary);
+  }
+  .effect-block[data-glass] {
+    backdrop-filter: saturate(150%) blur(10px);
+  }
+  .effect-block[data-shadow] {
+    box-shadow:
+      0 1px 0 -1px var(--lobe-color-border),
+      0 1px 2px -0.5px var(--lobe-color-border),
+      0 2px 2px -1px var(--lobe-color-border-secondary),
+      0 3px 6px -4px var(--lobe-color-border-secondary);
+  }
+
+  .effect-page-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+  }
+  .effect-page-header-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (width <= 479.98px) {
+    .effect-page-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .effect-page-header-actions {
+      width: 100%;
+    }
+  }
+}
+
+@keyframes effect-text-shiny {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effect-text.lobe-text-shiny {
+    animation: none;
+  }
+}

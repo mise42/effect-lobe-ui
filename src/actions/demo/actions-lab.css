@@ -1,0 +1,72 @@
+.icon-demo,
+.popover-demo-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.popover-demo-head {
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+.popover-demo-body {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--lobe-color-text-secondary);
+}
+/* Lobe Button type="text" size="small". */
+.popover-demo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--lobe-border-radius-sm);
+  background-color: transparent;
+  color: var(--lobe-color-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.popover-demo-mark:hover:not(:active) {
+  background-color: var(--lobe-color-fill-secondary);
+}
+.popover-demo-mark:active {
+  background-color: var(--lobe-color-fill);
+}
+.popover-demo-mark:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+.popover-options-demo,
+.popover-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.popover-options-demo {
+  margin-top: 16px;
+  gap: 24px;
+}
+.popover-option output {
+  color: var(--quiet);
+  font: 12px ui-monospace, monospace;
+}
+.popover-option input,
+.popover-option button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: inherit;
+}
+.popover-option button {
+  cursor: pointer;
+}

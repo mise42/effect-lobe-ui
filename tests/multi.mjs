@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+
+export async function checkMulti(page) {
+  const root = page.locator('#multi')
+  const input = root.getByRole('combobox', { name: 'Search colors' })
+  const options = root.getByRole('option')
+  const removeAmber = root.getByRole('button', { name: 'Remove Amber' })
+  const removeJade = root.getByRole('button', { name: 'Remove Jade' })
+
+  await input.click()
+  await input.fill('a')
+  await root.getByText('Loading…', { exact: true }).waitFor()
+  await input.fill('amb')
+  await root.getByRole('option', { name: 'Amber' }).waitFor()
+  // Let the slower 900 ms query reach its original deadline before checking the list.
+  await page.waitForTimeout(950)
+  assert.deepEqual(await options.allTextContents(), ['Amber'])
+  await input.press('ArrowDown')
+  await input.press('Enter')
+  await removeAmber.waitFor()
+  await root.locator('input:placeholder-shown').waitFor()
+
+  await input.click()
+  await input.fill('zzz')
+  await root.getByText('No results', { exact: true }).waitFor()
+  assert.equal(await options.count(), 0)
+  assert.ok(await removeAmber.isVisible())
+  await input.fill('jade')
+  await root.getByRole('button', { name: 'Retry' }).click()
+  assert.equal(await input.inputValue(), 'jade')
+  await root.getByRole('option', { name: 'Jade' }).click()
+  await removeJade.waitFor()
+  assert.deepEqual(await root.locator(".lobe-multi-chip span").allTextContents(), ["Amber", "Jade"])
+  await root.locator('input:placeholder-shown').waitFor()
+  await removeAmber.click()
+  await removeAmber.waitFor({ state: 'hidden' })
+  assert.ok(await removeJade.isVisible())
+  await input.press('Backspace')
+  await removeJade.waitFor({ state: 'hidden' })
+}

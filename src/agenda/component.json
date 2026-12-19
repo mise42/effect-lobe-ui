@@ -1,0 +1,5 @@
+{
+  "title": "日程表",
+  "exports": ["Agenda"],
+  "types": ["AgendaProps", "AgendaDay", "AgendaEvent", "AgendaTone", "AgendaTexts", "AgendaClassNames", "AgendaStyles"]
+}

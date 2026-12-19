@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accordion Lab · Lobe UI × Effect</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        Accordion Lab
+        <button id="theme" aria-label="Dark mode" aria-pressed="false"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>用 Tab 切换标题，按 Enter 或空格展开和收起。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Accordion</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="multiple">
+          <h2><small>01</small>多开</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="single">
+          <h2><small>02</small>单开</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="disabled">
+          <h2><small>03</small>整组禁用</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

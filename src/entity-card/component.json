@@ -1,0 +1,11 @@
+{
+  "title": "实体卡片",
+  "exports": ["EntityCard"],
+  "types": [
+    "EntityCardProps",
+    "EntityCardAction",
+    "EntityCardActionVariant",
+    "EntityCardBadge",
+    "EntityCardBadgeColor"
+  ]
+}

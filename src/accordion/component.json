@@ -1,0 +1,12 @@
+{
+  "title": "手风琴",
+  "exports": [
+    "Accordion",
+    "AccordionRoot",
+    "AccordionItem",
+    "AccordionHeader",
+    "AccordionTrigger",
+    "AccordionPanel"
+  ],
+  "types": ["AccordionItemType", "AccordionVariant", "AccordionIndicatorPlacement"]
+}

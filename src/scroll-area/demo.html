@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScrollArea Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        ScrollArea Lab
+        <button id="theme" aria-pressed="false" aria-label="Dark mode"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Tab into a panel and use the arrow keys, or drag a scrollbar.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="vertical">
+          <h2><small>01</small>Vertical</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="both">
+          <h2><small>02</small>Both axes</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,438 @@
+/* Spin, Skeleton, Progress and Empty: Lobe 6.31 es/{Spin,Skeleton,Progress,Empty}/style.mjs, resolved. */
+.lobe-loading-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Spin */
+.lobe-loading-spin {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lobe-color-text-secondary);
+}
+
+.lobe-loading-spin-glyph {
+  display: inline-flex;
+}
+
+.lobe-loading-spin-glyph[data-spinning] > * {
+  animation: lobe-loading-rotate 1s linear infinite;
+}
+
+.lobe-loading-spin-wrapper {
+  position: relative;
+}
+
+.lobe-loading-spin-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--lobe-color-text-secondary);
+  background-color: color-mix(in srgb, var(--lobe-color-bg-container) 70%, transparent);
+}
+
+.lobe-loading-spin-tip {
+  color: var(--lobe-color-text-secondary);
+  font-size: var(--lobe-font-size-sm);
+}
+
+/* Rings, shared by Spin with a percent and the circle Progress. */
+.lobe-loading-ring {
+  display: block;
+  rotate: -90deg;
+}
+
+.lobe-loading-ring-track {
+  stroke: var(--lobe-color-fill-tertiary);
+}
+
+.lobe-loading-ring-bar {
+  stroke: var(--lobe-loading-accent, var(--lobe-color-primary));
+  transition: stroke-dashoffset 0.3s;
+}
+
+.lobe-loading-ring[data-indeterminate] {
+  animation: lobe-loading-ring-turn 1s linear infinite;
+}
+
+/* Skeleton */
+.lobe-loading-skeleton {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 1em;
+  border-radius: var(--lobe-border-radius);
+  background-color: var(--lobe-color-fill-content);
+  user-select: none;
+}
+
+.lobe-loading-skeleton[data-animated='fade'] {
+  animation: lobe-loading-fade 1.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.lobe-loading-skeleton[data-animated='sweep']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, transparent 0%, var(--lobe-color-fill) 50%, transparent 100%);
+  animation: lobe-loading-sweep 1.4s ease infinite;
+  will-change: transform;
+}
+
+.lobe-loading-skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.lobe-loading-skeleton-line {
+  flex: none;
+  height: 12px;
+  border-radius: var(--lobe-border-radius-sm);
+}
+
+.lobe-loading-skeleton-card,
+.lobe-loading-skeleton-chart {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--lobe-fill-border, var(--lobe-color-fill));
+  border-radius: var(--lobe-border-radius-lg);
+}
+
+.lobe-loading-skeleton-card {
+  gap: 12px;
+}
+
+.lobe-loading-skeleton-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.lobe-loading-skeleton-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.lobe-loading-skeleton-chart {
+  align-items: flex-end;
+  gap: 8px;
+  height: 192px;
+}
+
+.lobe-loading-skeleton-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--lobe-border-radius-sm);
+}
+
+/* Progress */
+.lobe-loading-progress {
+  --lobe-loading-accent: var(--lobe-color-primary);
+}
+.lobe-loading-progress[data-status='active'] {
+  --lobe-loading-accent: var(--lobe-color-info);
+}
+.lobe-loading-progress[data-status='success'] {
+  --lobe-loading-accent: var(--lobe-color-success);
+}
+.lobe-loading-progress[data-status='exception'] {
+  --lobe-loading-accent: var(--lobe-color-error);
+}
+
+.lobe-loading-progress[data-type='line'] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.lobe-loading-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--lobe-color-text-secondary);
+  font-size: var(--lobe-font-size-sm);
+}
+
+.lobe-loading-progress-info {
+  color: var(--lobe-color-text);
+  font-family: var(--lobe-font-family-code);
+  font-variant-numeric: tabular-nums;
+}
+
+.lobe-loading-progress[data-status='success'] .lobe-loading-progress-icon {
+  color: var(--lobe-color-success);
+}
+.lobe-loading-progress[data-status='exception'] .lobe-loading-progress-icon {
+  color: var(--lobe-color-error);
+}
+
+.lobe-loading-progress-track {
+  position: relative;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--lobe-color-fill-tertiary);
+}
+.lobe-loading-progress[data-size='small'] .lobe-loading-progress-track {
+  height: 2px;
+}
+.lobe-loading-progress[data-size='large'] .lobe-loading-progress-track {
+  height: 6px;
+}
+
+.lobe-loading-progress-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--lobe-loading-accent);
+  transition: width 0.3s;
+}
+
+.lobe-loading-progress[data-status='active'] .lobe-loading-progress-bar:not([data-indeterminate]) {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--lobe-color-white) 35%, transparent),
+    transparent
+  );
+  background-size: 80px 100%;
+  animation: lobe-loading-shimmer 1.2s linear infinite;
+}
+
+/* Unknown amount: a bar slides across the track. */
+.lobe-loading-progress-bar[data-indeterminate] {
+  left: 0;
+  width: 40%;
+  transition: none;
+  animation: lobe-loading-slide 1.4s ease-in-out infinite;
+}
+
+.lobe-loading-progress-caption {
+  color: var(--lobe-color-text-description);
+  font-size: var(--lobe-font-size-sm);
+}
+
+.lobe-loading-progress[data-type='circle'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.lobe-loading-progress-ring {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.lobe-loading-progress-ring .lobe-loading-progress-info {
+  position: absolute;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lobe-loading-progress[data-size='large'] .lobe-loading-progress-ring .lobe-loading-progress-info {
+  font-size: 17px;
+}
+
+.lobe-loading-progress[data-type='circle'] .lobe-loading-progress-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  font-size: inherit;
+}
+.lobe-loading-progress[data-type='circle'] .lobe-loading-progress-label {
+  color: var(--lobe-color-text);
+}
+
+/* Empty */
+.lobe-loading-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 8px;
+  color: var(--lobe-color-text-quaternary);
+}
+
+.lobe-loading-empty[data-variant='dashed'] {
+  padding: 24px 16px;
+  border: 1px dashed var(--lobe-color-border);
+  border-radius: var(--lobe-border-radius-lg);
+  color: var(--lobe-color-text-tertiary);
+}
+
+.lobe-loading-empty[data-type='page'] {
+  flex-direction: row;
+  gap: 20px;
+  padding: 8px;
+}
+
+.lobe-loading-empty-cover,
+.lobe-loading-empty-title,
+.lobe-loading-empty-description,
+.lobe-loading-empty-action {
+  display: block;
+}
+
+.lobe-loading-empty-title {
+  margin: 8px 0 0;
+  color: var(--lobe-color-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.lobe-loading-empty[data-variant='dashed'] .lobe-loading-empty-title {
+  margin-top: 6px;
+}
+.lobe-loading-empty[data-type='page'] .lobe-loading-empty-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lobe-loading-empty-description {
+  max-width: 34ch;
+  color: var(--lobe-color-text-tertiary);
+  font-size: 13px;
+}
+.lobe-loading-empty[data-type='page'] .lobe-loading-empty-description {
+  max-width: 52ch;
+}
+
+.lobe-loading-empty-action {
+  margin-top: 8px;
+}
+.lobe-loading-empty[data-type='page'] .lobe-loading-empty-action {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* The pressable dashed frame is a real button. */
+button.lobe-loading-empty {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+button.lobe-loading-empty:hover {
+  border-color: var(--lobe-color-text-tertiary);
+  background-color: var(--lobe-color-fill-quaternary);
+}
+button.lobe-loading-empty:focus-visible {
+  outline: 2px solid var(--lobe-color-primary);
+  outline-offset: 2px;
+}
+
+@keyframes lobe-loading-rotate {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes lobe-loading-ring-turn {
+  from {
+    rotate: -90deg;
+  }
+  to {
+    rotate: 270deg;
+  }
+}
+@keyframes lobe-loading-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes lobe-loading-sweep {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100%;
+  }
+}
+@keyframes lobe-loading-shimmer {
+  from {
+    background-position: -80px 0;
+  }
+  to {
+    background-position: 200px 0;
+  }
+}
+@keyframes lobe-loading-slide {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 250%;
+  }
+}
+
+/* Reduced motion: nothing turns, fades or slides; an unknown amount shows as a still striped bar. */
+@media (prefers-reduced-motion: reduce) {
+  .lobe-loading-dots .lobe-chat-loading-dots__dot {
+    animation-play-state: paused;
+  }
+  .lobe-loading-spin-glyph[data-spinning] > *,
+  .lobe-loading-ring[data-indeterminate],
+  .lobe-loading-skeleton[data-animated],
+  .lobe-loading-skeleton[data-animated]::after,
+  .lobe-loading-progress-bar,
+  .lobe-loading-progress-bar[data-indeterminate],
+  .lobe-loading-progress[data-status='active'] .lobe-loading-progress-bar:not([data-indeterminate]) {
+    animation: none;
+    transition: none;
+  }
+  .lobe-loading-skeleton[data-animated='sweep']::after {
+    display: none;
+  }
+  .lobe-loading-ring-bar {
+    transition: none;
+  }
+  .lobe-loading-progress-bar[data-indeterminate] {
+    width: 100%;
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--lobe-loading-accent) 0 4px,
+      transparent 4px 10px
+    );
+  }
+}

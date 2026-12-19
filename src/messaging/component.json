@@ -1,0 +1,6 @@
+{
+  "title": "提示与消息",
+  "order": 140,
+  "exports": ["Tooltip", "TooltipGroup", "ToastHost", "toast"],
+  "types": ["ToastOptions", "ToastPosition", "ToastType"]
+}

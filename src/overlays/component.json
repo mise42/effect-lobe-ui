@@ -1,0 +1,6 @@
+{
+  "title": "抽屉与确认",
+  "order": 170,
+  "exports": ["Drawer", "Confirm", "ConfirmAction", "ConfirmActionError"],
+  "types": ["DrawerPlacement"]
+}

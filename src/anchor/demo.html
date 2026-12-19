@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anchor Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      .sample {
+        display: grid;
+        grid-template-columns: 40% 1fr;
+        gap: 16px;
+        width: 100%;
+      }
+      .reader {
+        background: var(--paper);
+        border-radius: 10px;
+        overflow: auto;
+        height: 220px;
+        padding: 16px;
+      }
+      .reader article {
+        height: 160px;
+        color: var(--quiet);
+      }
+      .reader article:last-child {
+        height: 220px;
+      }
+      .reader b {
+        display: block;
+        color: var(--lobe-color-text);
+        margin-bottom: 8px;
+      }
+      .window .reader {
+        overflow: visible;
+        height: auto;
+      }
+      .window .reader article:last-child {
+        height: 100vh;
+      }
+      .window .toc {
+        position: sticky;
+        top: 16px;
+        align-self: start;
+      }
+      .toc output {
+        display: block;
+        margin-top: 20px;
+        font-size: 12px;
+        color: var(--quiet);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        Anchor Lab <small>Lobe UI 6.31</small><button id="theme" aria-pressed="false">Dark</button>
+      </header>
+      <h1>Anchor</h1>
+      <p>滚动右侧内容，或用 Tab 选择目录链接，按 Enter 跳转。草稿只记录点击。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section>
+          <h2>Anchor</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a><a href="?">容器滚动</a><a href="?controlled">受控</a
+        ><a href="?window">窗口滚动</a>
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

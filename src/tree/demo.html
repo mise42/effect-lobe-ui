@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tree Lab · Lobe UI × Effect</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        Tree Lab <button id="theme" aria-label="Dark mode" aria-pressed="false"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>方向键移动和展开，Enter 选择。按住 Ctrl / ⌘ 增减选项，Shift 连选。第二组用空格勾选。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Tree</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="multiple">
+          <h2><small>01</small>整行多选</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="checks">
+          <h2><small>02</small>单选与级联勾选</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="disabled">
+          <h2><small>03</small>禁用选择，允许展开</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

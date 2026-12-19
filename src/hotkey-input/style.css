@@ -1,0 +1,34 @@
+.lobe-hotkey-input,
+.lobe-hotkey-input__control,
+.lobe-hotkey-input__actions {
+  display: flex;
+}
+.lobe-hotkey-input {
+  flex-direction: column;
+  gap: 8px;
+}
+.lobe-hotkey-input__control {
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+.lobe-hotkey-input__actions {
+  gap: 4px;
+}
+.lobe-hotkey-input__actions .el-action-icon {
+  background: var(--lobe-color-fill-tertiary);
+}
+.lobe-hotkey-input__actions .el-action-icon:hover {
+  background: var(--lobe-color-fill-secondary);
+}
+[data-theme='dark'] .lobe-hotkey-input:not([data-variant]) .lobe-hotkey-input__control {
+  background-color: var(--lobe-color-fill-tertiary);
+}
+[data-theme='dark'] .lobe-hotkey-input:not([data-variant], [data-error]) .lobe-hotkey-input__control {
+  border: none;
+}
+[data-theme='dark']
+  .lobe-hotkey-input:not([data-variant])
+  .lobe-hotkey-input__control:is(:hover, :focus-within) {
+  background-color: var(--lobe-color-fill-secondary);
+}

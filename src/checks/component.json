@@ -1,0 +1,6 @@
+{
+  "title": "选择控件",
+  "order": 90,
+  "exports": ["Checkbox", "CheckboxGroup", "RadioGroup", "Switch"],
+  "types": ["CheckOption"]
+}

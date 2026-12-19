@@ -1,0 +1,21 @@
+{
+  "title": "可拖动面板",
+  "exports": [
+    "DraggablePanel",
+    "DraggablePanelRoot",
+    "DraggablePanelContent",
+    "DraggablePanelHandle",
+    "DraggablePanelToggle",
+    "DraggablePanelContainer",
+    "DraggablePanelHeader",
+    "DraggablePanelBody",
+    "DraggablePanelFooter"
+  ],
+  "types": [
+    "DraggablePanelProps",
+    "DraggablePanelRootProps",
+    "DraggablePanelParts",
+    "DraggablePanelPlacement",
+    "DraggablePanelSize"
+  ]
+}

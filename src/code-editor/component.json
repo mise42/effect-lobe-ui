@@ -1,0 +1,5 @@
+{
+  "title": "代码编辑器",
+  "exports": ["CodeEditor"],
+  "types": ["CodeEditorProps"]
+}

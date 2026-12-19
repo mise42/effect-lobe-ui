@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DraggablePanel Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      .stage {
+        display: flex;
+        position: relative;
+        height: 180px;
+        background: var(--paper);
+        outline: 1px solid var(--line);
+        isolation: isolate;
+      }
+      #Right .stage {
+        justify-content: flex-end;
+      }
+      #Bottom .stage {
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      #RTL .stage {
+        direction: rtl;
+      }
+      #RTL .lobe-draggable-panel__body {
+        direction: ltr;
+        text-align: right;
+      }
+      output {
+        display: block;
+        margin-top: 12px;
+        color: var(--quiet);
+        font: 12px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>DraggablePanel Lab <button id="theme" aria-pressed="false">Dark</button></header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Drag the divider or use the arrow keys. Double-click to reset. Press Escape to cancel a drag.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Placement</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0 · Effect 4.2.1</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "title": "活动卡片",
+  "exports": ["EventCard"],
+  "types": ["EventCardProps", "EventCardAction", "EventCardTexts", "EventCardClassNames", "EventCardStyles"]
+}

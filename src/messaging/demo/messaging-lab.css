@@ -1,0 +1,43 @@
+.tooltip-demo,
+.toast-actions,
+.toast-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tooltip-demo {
+  gap: 16px;
+}
+.tooltip-demo .el-tooltip-group,
+.tooltip-demo > :first-child {
+  display: inline-flex;
+  gap: 4px;
+}
+/* Each side keeps its stack in its own box: `contain` makes the box the
+   containing block for Lobe's fixed viewport, and the native one is absolute. */
+.toast-stage {
+  position: relative;
+  contain: layout;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 420px;
+  padding-bottom: 240px;
+}
+.toast-layer {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.toast-unmounted {
+  margin: 0;
+  color: var(--lobe-color-text-secondary);
+}
+.toast-log {
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+  color: var(--lobe-color-text-secondary);
+}

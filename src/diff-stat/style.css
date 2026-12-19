@@ -1,0 +1,33 @@
+.el-diff-stat {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  & > .lobe-diff-stat__kind {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  &[data-kind='added'] > .lobe-diff-stat__kind {
+    background-color: var(--lobe-color-success);
+  }
+  &[data-kind='deleted'] > .lobe-diff-stat__kind {
+    background-color: var(--lobe-color-error);
+  }
+  &[data-kind='modified'] > .lobe-diff-stat__kind {
+    background-color: var(--lobe-color-info);
+  }
+  &[data-kind='renamed'] > .lobe-diff-stat__kind {
+    background-color: var(--lobe-color-warning);
+  }
+  .lobe-diff-stat__additions {
+    color: var(--lobe-color-success);
+  }
+  .lobe-diff-stat__deletions {
+    color: var(--lobe-color-error);
+  }
+}

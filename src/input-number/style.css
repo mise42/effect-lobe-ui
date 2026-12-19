@@ -1,0 +1,60 @@
+/* Lobe 6.31 InputNumber: default to outlined in light theme and filled in dark theme
+   unless `data-variant` is explicitly set, so theme switches need no remount. */
+:where([data-theme='dark']) .lobe-input-number:not([data-variant]) {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-tertiary);
+}
+
+:where([data-theme='dark']) .lobe-input-number:not([data-variant]):not([data-shadow]) {
+  box-shadow: none;
+}
+
+:where([data-theme='dark'])
+  .lobe-input-number:not([data-variant]):hover:not(:focus-within, [data-disabled]) {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-secondary);
+}
+
+:where([data-theme='dark'])
+  .lobe-input-number:not([data-variant]):focus-within:not(:has([data-invalid], [aria-invalid='true'])) {
+  border-color: transparent;
+}
+
+:where([data-theme='dark'])
+  .lobe-input-number:not([data-variant]):not([data-shadow]):focus-within:not(
+    :has([data-invalid], [aria-invalid='true'])
+  ) {
+  box-shadow: none;
+}
+
+:where([data-theme='dark'])
+  .lobe-input-number:not([data-variant]):has([data-invalid], [aria-invalid='true']) {
+  border-color: var(--lobe-color-error);
+}
+
+:where([data-theme='dark'])
+  .lobe-input-number:not([data-variant]):has([data-invalid], [aria-invalid='true']):focus-within {
+  box-shadow: 0 0 0 2px var(--lobe-color-error-bg);
+}
+
+/* Kit NumberField keeps stepper buttons out of native `:disabled` so bound presses stay intact;
+   mirror Lobe's disabled stepper styling on `data-disabled` and `aria-disabled="true"`. */
+.lobe-input-number__increment:is([data-disabled], [aria-disabled='true']),
+.lobe-input-number__decrement:is([data-disabled], [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.lobe-input-number__increment:is([data-disabled], [aria-disabled='true']):hover,
+.lobe-input-number__decrement:is([data-disabled], [aria-disabled='true']):hover {
+  background-color: transparent;
+  color: var(--lobe-color-text-tertiary);
+}
+
+.lobe-input-number__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}

@@ -1,0 +1,5 @@
+{
+  "title": "锚点导航",
+  "exports": ["Anchor"],
+  "types": ["AnchorItem", "AnchorProps"]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Fields · Lobe UI × Effect</title>
+    <style>
+      #matrix :is(.reference, .effect) small {
+        font: 400 12px/1.44 var(--lobe-font-family);
+        text-transform: none;
+        letter-spacing: normal;
+        color: var(--lobe-color-text-description);
+      }
+      #matrix button:not([aria-expanded]) {
+        background: transparent;
+        border: 0;
+        color: var(--accent);
+        cursor: pointer;
+      }
+      #matrix input {
+        width: 100%;
+        min-width: 0;
+        padding: 6px 10px;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--lobe-color-border);
+        border-radius: var(--lobe-border-radius);
+      }
+      #matrix input:disabled {
+        opacity: 0.5;
+      }
+      #matrix input:focus-visible {
+        outline: 2px solid var(--accent);
+      }
+    </style>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        Form Fields <small>Labels · Layout · Disclosure</small>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Try editing the required field or toggling a group with Space or Enter.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

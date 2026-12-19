@@ -1,0 +1,20 @@
+.effect-side-nav .lobe-draggable-side-nav__toggle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.effect-side-nav:hover .lobe-draggable-side-nav__toggle,
+.effect-side-nav .lobe-draggable-side-nav__toggle:focus-within,
+.effect-side-nav .lobe-draggable-side-nav__toggle[data-visible] {
+  opacity: 1;
+}
+.effect-side-nav button.lobe-draggable-side-nav__handle {
+  padding: 0;
+}
+.effect-side-nav button:focus-visible.lobe-draggable-side-nav__handle {
+  outline: 2px solid var(--lobe-focus-ring-color);
+}
+.effect-side-nav .lobe-draggable-side-nav__resize-handle {
+  touch-action: none;
+  user-select: none;
+}

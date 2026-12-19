@@ -1,0 +1,34 @@
+/* Page chrome for src/pagination/demo.html. Shared by both sides, never styles the compared component. */
+main {
+  max-width: 1360px;
+}
+
+.pg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pg-log {
+  color: var(--quiet);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#matrix > section > h2 small {
+  flex: none;
+}
+
+#matrix .reference,
+#matrix .effect {
+  overflow-x: auto;
+}

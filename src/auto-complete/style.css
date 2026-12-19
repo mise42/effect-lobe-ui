@@ -1,0 +1,8 @@
+/* Kit positions a top-layer popover rather than a portal. */
+.lobe-auto-complete__positioner[popover] {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}

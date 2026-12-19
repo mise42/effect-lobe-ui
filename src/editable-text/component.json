@@ -1,0 +1,5 @@
+{
+  "title": "行内编辑文本",
+  "exports": ["EditableText"],
+  "types": ["EditableTextSize", "EditableTextVariant"]
+}

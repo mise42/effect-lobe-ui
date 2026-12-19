@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Context Menu · Lobe UI × Effect</title>
+    <style>
+      .areas {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .area {
+        padding: 20px 14px;
+        border: 1px dashed var(--lobe-color-border);
+        border-radius: 8px;
+        cursor: context-menu;
+      }
+      .area[aria-disabled='true'] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .area[data-popup-open] {
+        background: var(--lobe-color-fill-tertiary);
+      }
+      .areas output {
+        width: 100%;
+        min-height: 24px;
+      }
+    </style>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        Context Menu <small>Host · Trigger</small>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false"><span>Dark</span></button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Right-click a region or focus it and press Shift+F10. Escape closes the menu.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

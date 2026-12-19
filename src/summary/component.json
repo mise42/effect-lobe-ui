@@ -1,0 +1,6 @@
+{
+  "title": "摘要",
+  "order": 100,
+  "exports": ["Descriptions", "Divider", "Statistic"],
+  "types": ["DescriptionsItem", "DescriptionsColumn", "SummaryValue"]
+}

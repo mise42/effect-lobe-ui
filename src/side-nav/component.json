@@ -1,0 +1,5 @@
+{
+  "title": "侧边导航",
+  "exports": ["SideNav", "DraggableSideNav"],
+  "types": ["SideNavProps", "DraggableSideNavProps"]
+}

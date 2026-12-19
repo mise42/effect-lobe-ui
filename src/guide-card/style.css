@@ -1,0 +1,14 @@
+.el-action-icon.lobe-guide-card__close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+@scope ([data-theme='dark']) to ([data-theme='light']) {
+  .effect-guide-card[data-variant='filled'] {
+    background-image: linear-gradient(
+      to bottom,
+      var(--lobe-color-fill-tertiary),
+      var(--lobe-color-fill-quaternary)
+    );
+  }
+}

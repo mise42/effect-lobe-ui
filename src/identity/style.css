@@ -1,0 +1,193 @@
+/* Avatar, GroupAvatar and Badge: Lobe 6.31 es/css/{Avatar,GroupAvatar,Badge}.css, resolved. */
+
+/* Avatar: root, defaultColor, the borderless variant, then the fill rules below. */
+.lobe-identity-avatar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: none;
+  color: oklch(from var(--lobe-color-border) clamp(0, (l - 0.62) * -1000, 1) 0 h / 1);
+  background-color: #0000;
+  user-select: none;
+}
+.lobe-identity-avatar[data-shape='circle'] {
+  border-radius: 50%;
+}
+.lobe-identity-avatar[data-variant='filled'] {
+  background-color: var(--lobe-color-fill-tertiary);
+}
+.lobe-identity-avatar[data-variant='outlined'] {
+  border: 1px solid var(--lobe-color-fill-secondary);
+  background-color: var(--lobe-outlined-bg, var(--lobe-color-bg-container));
+}
+.lobe-identity-avatar[data-shadow] {
+  box-shadow:
+    0 1px 0 -1px var(--lobe-color-border),
+    0 1px 2px -0.5px var(--lobe-color-border),
+    0 2px 2px -1px var(--lobe-color-border-secondary),
+    0 3px 6px -4px var(--lobe-color-border-secondary);
+}
+
+/* Fallback fill: only while text shows, that is without an image or after it failed. */
+.lobe-identity-avatar:is(:not([data-image]), [data-image-failed]) {
+  background-color: var(--lobe-color-border);
+}
+.lobe-identity-avatar[data-tint]:is(:not([data-image]), [data-image-failed]) {
+  color: var(--lobe-identity-avatar-tint-text);
+  background-color: var(--lobe-identity-avatar-tint-fill);
+}
+.lobe-identity-avatar[data-background] {
+  color: oklch(from var(--lobe-identity-avatar-bg) clamp(0, (l - 0.62) * -1000, 1) 0 h / 1);
+  background-color: var(--lobe-identity-avatar-bg);
+}
+
+.lobe-identity-avatar-img {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lobe-identity-avatar-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: inherit;
+  font-weight: bolder;
+  line-height: 1;
+}
+.lobe-identity-avatar[data-image]:not([data-image-failed]) > .lobe-identity-avatar-content,
+.lobe-identity-avatar[data-image-failed] > .lobe-identity-avatar-img {
+  display: none;
+}
+
+/* GroupAvatar: a filled Block clipped by the corner mask, holding a fixed grid. */
+.lobe-identity-group {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 15%;
+  background-color: var(--lobe-color-fill-tertiary);
+  -webkit-mask-image: var(--lobe-group-avatar-mask);
+  mask-image: var(--lobe-group-avatar-mask);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+@supports (mask-image: url('data:image/svg+xml;base64,')) or (-webkit-mask-image: url('data:image/svg+xml;base64,')) {
+  .lobe-identity-group {
+    border-radius: 0;
+  }
+}
+.lobe-identity-group-grid {
+  display: grid;
+  flex: none;
+}
+
+/* Badge */
+.lobe-identity-badge {
+  position: relative;
+  display: inline-block;
+}
+.lobe-identity-badge-count {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  color: var(--lobe-color-white);
+  background-color: var(--lobe-color-error);
+  box-shadow: 0 0 0 1.5px var(--lobe-color-bg-container);
+  font-family: var(--lobe-font-family-code);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+.lobe-identity-badge-count[data-size='small'] {
+  min-width: 14px;
+  height: 14px;
+  line-height: 14px;
+}
+.lobe-identity-badge-count:not([data-standalone]) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  translate: 50% -50%;
+}
+.lobe-identity-badge-count[data-dot] {
+  width: 8px;
+  min-width: 0;
+  height: 8px;
+  padding: 0;
+  box-shadow: none;
+}
+
+.lobe-identity-badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lobe-identity-badge-status[data-status='default'] {
+  --lobe-identity-badge-default: var(--lobe-color-text-quaternary);
+}
+.lobe-identity-badge-status[data-status='success'] {
+  --lobe-identity-badge-default: var(--lobe-color-success);
+}
+.lobe-identity-badge-status[data-status='processing'] {
+  --lobe-identity-badge-default: var(--lobe-color-info);
+}
+.lobe-identity-badge-status[data-status='warning'] {
+  --lobe-identity-badge-default: var(--lobe-color-warning);
+}
+.lobe-identity-badge-status[data-status='error'] {
+  --lobe-identity-badge-default: var(--lobe-color-error);
+}
+.lobe-identity-badge-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  color: var(--lobe-identity-badge-color, var(--lobe-identity-badge-default));
+  background-color: currentColor;
+}
+.lobe-identity-badge-status[data-status='processing'] .lobe-identity-badge-dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: lobe-identity-badge-ripple 1.2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lobe-identity-badge-status[data-status='processing'] .lobe-identity-badge-dot::after {
+    animation-name: none;
+  }
+}
+@keyframes lobe-identity-badge-ripple {
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+.lobe-identity-badge-text {
+  color: var(--lobe-color-text);
+}

@@ -1,0 +1,6 @@
+{
+  "title": "页面标签页",
+  "exports": ["PageTabs"],
+  "types": ["PageTab"],
+  "upstream": { "PageTabs": "dashboard/PageTabs" }
+}

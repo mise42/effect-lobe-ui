@@ -1,0 +1,5 @@
+{
+  "title": "滑动输入条",
+  "exports": ["Slider"],
+  "types": []
+}

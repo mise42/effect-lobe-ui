@@ -1,0 +1,5 @@
+{
+  "title": "评分",
+  "exports": ["Rate"],
+  "types": ["RateCharacterInfo", "RateCharacterPart", "RateProps"]
+}

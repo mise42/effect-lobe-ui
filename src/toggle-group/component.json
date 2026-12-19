@@ -1,0 +1,5 @@
+{
+  "title": "切换按钮组",
+  "exports": ["ToggleGroup"],
+  "types": ["ToggleGroupOption", "ToggleGroupProps"]
+}

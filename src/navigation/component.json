@@ -1,0 +1,6 @@
+{
+  "title": "导航",
+  "order": 120,
+  "exports": ["Tabs", "TabsRoot", "TabsList", "TabsTab", "TabsPanel", "TabsIndicator", "Breadcrumb", "Steps"],
+  "types": ["TabsVariant", "TabsSize", "TabsItem", "BreadcrumbItem", "StepStatus", "StepItem"]
+}

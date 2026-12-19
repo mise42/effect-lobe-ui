@@ -1,0 +1,181 @@
+.lobe-fp-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  box-sizing: border-box;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lobe-fp.lobe-modal-popup,
+.lobe-fs {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: var(--lobe-box-shadow-secondary), var(--lobe-ring);
+}
+.lobe-fp.lobe-modal-popup {
+  position: relative;
+  overflow: visible;
+  width: calc(100dvw - 32px);
+  max-height: calc(100dvh - 32px);
+  transform-origin: 100% 100%;
+  --fp-y: 12px;
+  outline: none;
+}
+.lobe-fp[data-placement^='top'] {
+  transform-origin: 100% 0;
+  --fp-y: -12px;
+}
+.lobe-fp > header {
+  min-height: 48px;
+  padding-inline: 16px;
+  flex: none;
+  border-bottom: 1px solid var(--lobe-color-border-secondary);
+}
+.lobe-fp > header > h2 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lobe-floating-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.lobe-fp .lobe-modal-close {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  margin-inline-end: -4px;
+}
+.lobe-fp > footer {
+  flex: none;
+  border-radius: 0 0 12px 12px;
+  border-color: var(--lobe-color-border-secondary);
+}
+.lobe-fp-body,
+.lobe-fs-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.lobe-fp-body {
+  overflow-x: hidden;
+  border-radius: inherit;
+}
+.lobe-fp-resize {
+  position: absolute;
+  touch-action: none;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+.lobe-fp-resize[data-floating-panel-resize-handle^='top'] {
+  top: -5px;
+}
+.lobe-fp-resize[data-floating-panel-resize-handle^='bottom'] {
+  bottom: -5px;
+}
+.lobe-fp-resize[data-floating-panel-resize-handle$='left' i] {
+  inset-inline-start: -5px;
+}
+.lobe-fp-resize[data-floating-panel-resize-handle$='right' i] {
+  inset-inline-end: -5px;
+}
+.lobe-fp-resize:is(
+  [data-floating-panel-resize-handle='bottomLeft'],
+  [data-floating-panel-resize-handle='topRight']
+) {
+  cursor: nesw-resize;
+}
+.lobe-fp-resize:is([data-floating-panel-resize-handle='top'], [data-floating-panel-resize-handle='bottom']) {
+  inset-inline: 16px;
+  width: auto;
+  height: 8px;
+  cursor: ns-resize;
+}
+.lobe-fp-resize:is([data-floating-panel-resize-handle='left'], [data-floating-panel-resize-handle='right']) {
+  inset-block: 16px;
+  height: auto;
+  width: 8px;
+  cursor: ew-resize;
+}
+.lobe-fp-resize:hover:after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--lobe-color-primary);
+  opacity: 0.55;
+  border-radius: 10px;
+}
+.lobe-fs {
+  background: var(--lobe-color-bg-container);
+  overflow: hidden;
+  height: 0;
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.lobe-fs[data-mode='overlay'] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  border-radius: 12px 12px 0 0;
+}
+.lobe-fs[data-variant='embedded'] {
+  border: 1px solid var(--lobe-color-border-secondary);
+  box-shadow: none;
+}
+.lobe-fs[data-state='closed'] {
+  visibility: hidden;
+  pointer-events: none;
+  border-block-width: 0;
+}
+.lobe-fs-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex: none;
+}
+.lobe-fs[data-dragging] > .lobe-fs-header {
+  cursor: grabbing;
+}
+.lobe-fs-handle {
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+  background: var(--lobe-color-border-secondary);
+}
+.lobe-fs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobe-fp.lobe-modal-popup:is([data-starting-style], [data-ending-style]) {
+    transform: translateY(var(--fp-y)) scale(0.98);
+  }
+  .lobe-fp.lobe-modal-popup {
+    transition-duration: 200ms;
+  }
+  .lobe-fp.lobe-modal-popup[data-ending-style] {
+    transition-duration: 140ms;
+  }
+  .lobe-fs:not([data-dragging]) {
+    transition:
+      height 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+      margin-block-start 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0.3s;
+  }
+}

@@ -1,0 +1,322 @@
+/* Drawer: values from @lobehub/ui 6.31 src/Drawer/style.ts. */
+.lobe-drawer-backdrop,
+.lobe-drawer-viewport {
+  position: fixed;
+  inset: 0;
+}
+
+.lobe-drawer-backdrop {
+  background: var(--lobe-color-bg-mask);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+}
+
+.lobe-drawer-viewport {
+  display: flex;
+  pointer-events: none;
+}
+
+.lobe-drawer-viewport[data-placement='right'] {
+  justify-content: flex-end;
+}
+.lobe-drawer-viewport[data-placement='top'] {
+  flex-direction: column;
+}
+.lobe-drawer-viewport[data-placement='bottom'] {
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.lobe-drawer-panel {
+  --drawer-cast-x: 0;
+  --drawer-cast-y: 0;
+  --drawer-cast-alpha: 1;
+  /* Reset here: a nested panel is a DOM descendant and would inherit its parent's push. */
+  --drawer-push-x: 0px;
+  --drawer-push-y: 0px;
+  --drawer-edge: 1px solid var(--lobe-color-border);
+  pointer-events: auto;
+  outline: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 100dvw;
+  max-height: 100dvh;
+  color: var(--lobe-color-text);
+  background: var(--lobe-color-bg-container);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: start;
+  box-shadow:
+    calc(var(--drawer-cast-x) * 6px) calc(var(--drawer-cast-y) * 6px) 16px 0
+      color-mix(in srgb, var(--lobe-color-shadow, #000) calc(8% * var(--drawer-cast-alpha)), transparent),
+    calc(var(--drawer-cast-x) * 3px) calc(var(--drawer-cast-y) * 3px) 6px -4px
+      color-mix(in srgb, var(--lobe-color-shadow, #000) calc(12% * var(--drawer-cast-alpha)), transparent),
+    calc(var(--drawer-cast-x) * 9px) calc(var(--drawer-cast-y) * 9px) 28px 8px
+      color-mix(in srgb, var(--lobe-color-shadow, #000) calc(5% * var(--drawer-cast-alpha)), transparent);
+  transform: translate(var(--drawer-push-x), var(--drawer-push-y));
+  /* The swipe moves the panel through `translate`, so `transform` carries only the slide and push. */
+  translate: var(--drawer-swipe-movement-x, 0px) var(--drawer-swipe-movement-y, 0px);
+}
+
+/* A drawer opened inside pushes this one 180px back and recesses its shadow, as Lobe's push. */
+.lobe-drawer-panel[data-nested-drawer-open] {
+  --drawer-cast-alpha: 0.5;
+}
+.lobe-drawer-panel[data-nested-drawer-open][data-placement='right'] {
+  --drawer-push-x: -180px;
+}
+.lobe-drawer-panel[data-nested-drawer-open][data-placement='left'] {
+  --drawer-push-x: 180px;
+}
+.lobe-drawer-panel[data-nested-drawer-open][data-placement='top'] {
+  --drawer-push-y: 180px;
+}
+.lobe-drawer-panel[data-nested-drawer-open][data-placement='bottom'] {
+  --drawer-push-y: -180px;
+}
+
+/* Without a mask the panel carries more shadow, as Lobe's boosted surface. */
+.lobe-drawer-panel:not([data-mask]) {
+  --drawer-cast-alpha: 1.75;
+}
+
+.lobe-drawer-panel:is([data-placement='left'], [data-placement='right']) {
+  height: 100dvh;
+}
+.lobe-drawer-panel:is([data-placement='top'], [data-placement='bottom']) {
+  width: 100%;
+}
+
+.lobe-drawer-panel[data-placement='left'] {
+  --drawer-cast-x: 1;
+  border-inline-end: var(--drawer-edge);
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+.lobe-drawer-panel[data-placement='right'] {
+  --drawer-cast-x: -1;
+  border-inline-start: var(--drawer-edge);
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+}
+.lobe-drawer-panel[data-placement='top'] {
+  --drawer-cast-y: 1;
+  border-block-end: var(--drawer-edge);
+  border-end-start-radius: 12px;
+  border-end-end-radius: 12px;
+}
+.lobe-drawer-panel[data-placement='bottom'] {
+  --drawer-cast-y: -1;
+  border-block-start: var(--drawer-edge);
+  border-start-start-radius: 12px;
+  border-start-end-radius: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lobe-drawer-backdrop {
+    transition: opacity 180ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .lobe-drawer-panel {
+    transition-property: transform, translate;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .lobe-drawer-panel[data-ending-style] {
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+  .lobe-drawer-panel[data-swipe-dismiss] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * 220ms);
+  }
+}
+
+.lobe-drawer-backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+.lobe-drawer-panel[data-placement='left']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(-100%);
+}
+.lobe-drawer-panel[data-placement='right']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(100%);
+}
+.lobe-drawer-panel[data-placement='top']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(-100%);
+}
+.lobe-drawer-panel[data-placement='bottom']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(100%);
+}
+
+.lobe-drawer-header,
+.lobe-drawer-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.lobe-drawer-header {
+  justify-content: space-between;
+  min-height: 56px;
+  box-sizing: border-box;
+  border-block-end: 1px solid var(--lobe-color-split);
+}
+
+.lobe-drawer-footer {
+  justify-content: flex-end;
+  border-block-start: 1px solid var(--lobe-color-split);
+}
+
+.lobe-drawer-title {
+  margin: 0;
+  color: var(--lobe-color-text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+
+.lobe-drawer-extra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: -4px;
+}
+
+.lobe-drawer-extra-items {
+  display: contents;
+}
+
+.lobe-drawer-close,
+.lobe-confirm-close {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--lobe-color-text-tertiary);
+  background: transparent;
+  transition:
+    color 160ms cubic-bezier(0.32, 0.72, 0, 1),
+    background 160ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.lobe-confirm-close {
+  border-radius: 12px;
+}
+
+.lobe-drawer-close::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+:is(.lobe-drawer-close, .lobe-confirm-close):hover:not([aria-disabled='true']) {
+  color: var(--lobe-color-text);
+  background: var(--lobe-color-fill-secondary);
+}
+.lobe-drawer-close:hover:not(:active) {
+  transform: scale(1.04);
+}
+.lobe-drawer-close:active {
+  transform: scale(0.96);
+}
+:is(.lobe-drawer-close, .lobe-confirm-close):focus-visible {
+  outline: 2px solid var(--lobe-color-info, var(--lobe-color-primary));
+  outline-offset: 2px;
+}
+
+.lobe-drawer-content {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.lobe-drawer-body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1024px;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 12px 16px;
+}
+
+/* Confirm: the Modal's popup, header and footer, plus loading, danger and error states. */
+/* Lobe's confirmModal: 420px wide, content padded 12px 16px 24px under the header. */
+.lobe-modal-popup.lobe-confirm-popup {
+  width: min(420px, 100% - 32px);
+}
+
+.lobe-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 24px;
+}
+
+.lobe-confirm-popup .lobe-confirm-body p {
+  padding: 0;
+}
+
+.lobe-confirm-error {
+  padding: 8px 12px;
+  border: 1px solid var(--lobe-color-error-border, var(--lobe-color-error));
+  border-radius: 8px;
+  color: var(--lobe-color-error);
+  background: var(--lobe-color-error-bg, transparent);
+}
+
+.lobe-confirm-popup footer [aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lobe-confirm-popup footer [data-loading] {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.lobe-confirm-danger[data-variant='primary'] {
+  color: #fff;
+  border-color: var(--lobe-color-error);
+  background: var(--lobe-color-error);
+}
+.lobe-confirm-danger[data-variant='primary']:hover:not([aria-disabled='true']) {
+  border-color: var(--lobe-color-error-hover, var(--lobe-color-error));
+  background: var(--lobe-color-error-hover, var(--lobe-color-error));
+}
+.lobe-confirm-danger[data-variant='default'] {
+  color: var(--lobe-color-error);
+  border-color: var(--lobe-color-error-border, var(--lobe-color-error));
+}
+
+.lobe-confirm-spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid currentcolor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: lobe-confirm-spin 0.6s linear infinite;
+}
+[data-loading] > .lobe-confirm-spinner {
+  display: inline-block;
+}
+
+@keyframes lobe-confirm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

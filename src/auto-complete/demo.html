@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoComplete · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      .examples {
+        display: grid;
+        gap: 12px;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/">Component Lab</a><small>AutoComplete</small><button id="theme">Dark</button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>输入城市名，用方向键浏览建议，按 Enter 确认或 Esc 保留输入。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="Controlled">
+          <h2><small>01</small>Controlled</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="States">
+          <h2><small>02</small>States</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer><a href="?native">Effect only ↗</a>Lobe UI 6.31.0</footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

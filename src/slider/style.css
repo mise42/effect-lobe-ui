@@ -1,0 +1,24 @@
+.effect-slider .lobe-slider__control {
+  touch-action: none;
+  user-select: none;
+}
+.effect-slider .lobe-slider__track {
+  position: relative;
+}
+.effect-slider .lobe-slider__indicator {
+  position: absolute;
+  height: 100%;
+  left: var(--slider-indicator-start);
+  width: var(--slider-indicator-size);
+}
+.effect-slider .lobe-slider__thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--slider-thumb-position);
+  transform: translate(-50%, -50%);
+}
+/* Kit focuses the visually hidden range input inside the thumb. */
+.effect-slider .lobe-slider__thumb:has(input:focus-visible) {
+  outline: 2px solid var(--lobe-focus-ring-color);
+  outline-offset: 2px;
+}

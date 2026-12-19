@@ -1,0 +1,22 @@
+button.lobe-upload {
+  font: inherit;
+  color: inherit;
+}
+button.lobe-upload:not([data-dragger]) {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.lobe-upload[data-dragger] {
+  width: 100%;
+}
+.lobe-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.lobe-upload:has(.lobe-upload__input:focus-visible) {
+  outline: 2px solid var(--lobe-color-primary);
+  outline-offset: 2px;
+}

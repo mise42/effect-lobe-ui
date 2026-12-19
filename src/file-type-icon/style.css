@@ -1,0 +1,13 @@
+.lobe-file-type-icon,
+.lobe-file-type-icon__shape {
+  position: relative;
+  flex: none;
+}
+svg.lobe-file-type-icon,
+.lobe-file-type-icon__shape {
+  line-height: 1;
+}
+.lobe-file-type-icon__icon {
+  position: absolute;
+  z-index: 1;
+}

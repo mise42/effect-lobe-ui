@@ -1,0 +1,9 @@
+.el-action-icon[data-copy-state][data-glass] {
+  backdrop-filter: saturate(150%) blur(10px);
+}
+.el-action-icon[data-copy-state][data-active] {
+  background-color: var(--lobe-color-fill-secondary);
+}
+.el-action-icon[data-copy-state='failed']:not(:disabled) {
+  color: var(--lobe-color-error);
+}

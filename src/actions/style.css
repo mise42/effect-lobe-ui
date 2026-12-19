@@ -1,0 +1,150 @@
+/* Icon and Popover, matched to @lobehub/ui 6.31.0. */
+
+.el-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  vertical-align: -0.125em;
+}
+
+.el-icon[data-spin] {
+  animation: el-icon-spin 1s linear infinite;
+}
+
+@keyframes el-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ActionIcon: Lobe's borderless Button with ActionIcon's tertiary colour and square sizes. */
+.el-action-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--lobe-color-text-tertiary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.16s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.16s cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 0.16s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.16s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.el-action-icon[data-size='small'] {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.el-action-icon[data-size='large'] {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.el-action-icon .el-icon {
+  pointer-events: none;
+}
+
+.el-action-icon:hover:not(:active) {
+  color: var(--lobe-color-text-secondary);
+}
+
+.el-action-icon:hover:not(:active, :disabled, [aria-disabled='true']) {
+  background-color: var(--lobe-color-fill-secondary);
+}
+
+.el-action-icon:active {
+  color: var(--lobe-color-text);
+}
+
+.el-action-icon:active:not(:disabled, [aria-disabled='true']) {
+  background-color: var(--lobe-color-fill);
+}
+
+.el-action-icon:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+
+.el-action-icon:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.el-popover-positioner {
+  z-index: 1100;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+/* Popover */
+.el-popover {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 120px;
+  max-width: var(--available-width);
+  border-radius: var(--lobe-border-radius);
+  background-color: var(--lobe-color-bg-elevated);
+  box-shadow: var(--lobe-box-shadow-secondary), var(--lobe-ring);
+  color: var(--lobe-color-text);
+  outline: none;
+}
+
+.el-popover-content {
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px;
+  overflow: clip;
+}
+
+/* Lobe draws a 12 × 6 triangle with a hairline matching the ring. */
+.el-popover-arrow {
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  background-color: var(--lobe-color-bg-elevated);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.el-popover-arrow[data-side='bottom'] {
+  top: -5px;
+}
+
+.el-popover-arrow[data-side='top'] {
+  bottom: -5px;
+  rotate: 180deg;
+}
+
+.el-popover-arrow[data-side='left'] {
+  right: -8px;
+  rotate: 90deg;
+}
+
+.el-popover-arrow[data-side='right'] {
+  left: -8px;
+  rotate: -90deg;
+}

@@ -1,0 +1,11 @@
+{
+  "title": "标签多选",
+  "exports": ["ChipSelect"],
+  "types": [
+    "ChipSelectOption",
+    "ChipSelectProps",
+    "ChipSelectClassNames",
+    "ChipSelectStyles",
+    "ChipSelectTexts"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "图片预览",
+  "order": 160,
+  "exports": ["ImagePreview"],
+  "upstream": { "ImagePreview": "Image" }
+}

@@ -1,0 +1,16 @@
+.overlays-demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.overlays-log {
+  color: var(--lobe-color-text-secondary);
+}
+.overlays-instructions {
+  margin: 0 0 16px;
+}
+.overlays-shortcuts {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 2;
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Console & Auth · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        color: var(--lobe-color-text);
+        font: 14px/1.5 system-ui;
+      }
+      #examples {
+        display: flex;
+        height: calc(100dvh - 44px);
+      }
+      #examples > div {
+        flex: 1;
+        min-width: 0;
+        overflow: auto;
+      }
+      #examples [data-auth-layout] {
+        min-block-size: 100%;
+      }
+      .art {
+        position: absolute;
+        inset: 8px;
+        border-radius: 20px;
+        background: linear-gradient(165deg, #ff9ffc, #5227ff 46%, #614c90);
+        color: white;
+        display: flex;
+        align-items: end;
+        padding: 48px 32px;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      #examples h2 {
+        margin: 0;
+        font-size: 24px;
+      }
+      #examples input {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--lobe-color-border);
+        background: var(--lobe-color-bg-container);
+        color: inherit;
+        box-sizing: border-box;
+      }
+      #lab {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        height: 44px;
+        padding-inline: 16px;
+        background: var(--lobe-color-bg-container);
+      }
+      #lab a {
+        color: var(--lobe-color-text-secondary);
+      }
+      #lab strong {
+        margin-inline-end: auto;
+      }
+      @media (max-width: 760px) {
+        #examples {
+          flex-direction: column;
+        }
+        #lab {
+          gap: 8px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="lab">
+      <strong>Lobe UI · Effect UI</strong><a id="scene"></a><a id="state"></a><a id="compare"></a>
+    </div>
+    <div id="examples">
+      <div id="reference"></div>
+      <div id="effect"></div>
+    </div>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

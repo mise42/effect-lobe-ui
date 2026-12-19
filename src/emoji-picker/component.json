@@ -1,0 +1,5 @@
+{
+  "title": "表情选择器",
+  "exports": ["EmojiPicker"],
+  "types": ["EmojiPickerProps", "EmojiPickerCustomEmoji"]
+}

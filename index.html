@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <path fill="currentColor" d="M0 24 19 14 38 24 19 34Z" />
+          <path fill="var(--accent)" stroke="var(--paper)" stroke-width="2" d="M0 14 19 4 38 14 19 24Z" />
+        </svg>
+        <a href="?">Component Lab</a> <small>POC / 02</small>
+        <!-- component-demos -->
+        <a href="?lab">实验室</a>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z" /></svg
+          ><span>Dark</span>
+        </button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>Eight components, two runtimes. Try each side independently.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="/demo/main.ts"></script>
+  </body>
+</html>

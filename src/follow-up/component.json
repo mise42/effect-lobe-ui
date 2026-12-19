@@ -1,0 +1,5 @@
+{
+  "title": "追问建议",
+  "exports": ["FollowUp"],
+  "types": ["FollowUpItem", "FollowUpProps"]
+}

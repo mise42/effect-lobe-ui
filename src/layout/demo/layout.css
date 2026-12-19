@@ -1,0 +1,49 @@
+/* Page chrome for src/layout/demo.html. Shared by both sides, so it never styles the compared components. */
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--lobe-color-border-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--lobe-color-border);
+  background: var(--lobe-color-bg-container);
+  color: var(--lobe-color-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.primary {
+  border-color: transparent;
+  background: var(--lobe-color-primary);
+  color: var(--lobe-color-bg-container);
+}
+.narrow {
+  width: 200px;
+  max-width: 100%;
+  display: grid;
+  gap: 6px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--lobe-color-fill);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+#matrix > section > h2 small {
+  flex: none;
+}

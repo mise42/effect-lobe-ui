@@ -1,0 +1,37 @@
+/* Reset browser UA styles on the Kit manual popover positioner; popup itself carries Lobe's StyleX surface. */
+.lobe-combobox-positioner {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lobe-combobox__popup {
+  min-width: 208px;
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+}
+
+.lobe-combobox__chevron,
+.lobe-combobox__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lobe-combobox__empty-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobe-combobox__trigger,
+  .lobe-combobox__popup {
+    transition: none;
+  }
+}

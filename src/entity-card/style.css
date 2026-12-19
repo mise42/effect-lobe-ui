@@ -1,0 +1,4 @@
+.lobe-entity-card__badge.lobe-feedback-tag[data-color='purple'] {
+  --lobe-feedback-tag-accent: var(--lobe-purple-active);
+  --lobe-feedback-tag-fill: var(--lobe-purple-fill-tertiary);
+}

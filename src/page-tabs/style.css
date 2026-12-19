@@ -1,0 +1,6 @@
+/* Tabs already supplies the scrollable list. Scope the dashboard touch target to this list. */
+@media (width <= 479.98px) {
+  .lobe-dashboard-page-tabs > .el-tabs > .el-tabs-list > .el-tabs-tab {
+    min-height: 44px;
+  }
+}

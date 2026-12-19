@@ -1,0 +1,195 @@
+.lobe-date {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 32px;
+  padding-inline: 12px;
+  border: 1px solid var(--lobe-color-fill-secondary);
+  border-radius: var(--lobe-border-radius, 8px);
+  background: var(--lobe-outlined-bg);
+  color: var(--lobe-color-text);
+  font-size: 14px;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+
+  :where([data-theme='dark']) & {
+    border-color: transparent;
+  }
+  &:hover {
+    border-color: var(--lobe-color-fill);
+  }
+  &:focus-within {
+    border-color: var(--lobe-color-primary);
+    box-shadow: 0 0 0 2px var(--lobe-color-primary-bg);
+  }
+  &:has(.lobe-date-trigger:disabled) {
+    background: var(--lobe-color-fill-tertiary);
+    border-color: var(--lobe-color-border-secondary);
+    color: var(--lobe-color-text-disabled);
+    cursor: not-allowed;
+  }
+  input:disabled,
+  button:is(:disabled, [data-unavailable]) {
+    color: var(--lobe-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input::placeholder {
+    color: var(--lobe-color-text-placeholder);
+  }
+
+  button {
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--lobe-color-info, var(--lobe-color-primary));
+    outline-offset: 1px;
+  }
+
+  .lobe-date-trigger {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--lobe-color-text-tertiary);
+  }
+}
+
+.lobe-date .lobe-range-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  width: 100%;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    color: var(--lobe-color-text-tertiary);
+  }
+}
+
+.lobe-date-positioner {
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: transparent;
+  color: var(--lobe-color-text);
+}
+
+.lobe-date-popup {
+  box-sizing: border-box;
+  width: min(288px, var(--available-width));
+  max-height: var(--available-height);
+  overflow: auto;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--lobe-color-bg-elevated, var(--lobe-color-bg-container));
+  box-shadow: var(--lobe-box-shadow), var(--lobe-ring, 0 0 0 1px var(--lobe-color-border-secondary));
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  th {
+    height: 28px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--lobe-color-text-tertiary);
+    text-align: center;
+  }
+  td {
+    padding: 2px 0;
+    text-align: center;
+  }
+  td button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  button[data-outside-month] {
+    color: var(--lobe-color-text-quaternary);
+  }
+  button[data-today] {
+    font-weight: 600;
+  }
+  td:has(button:is(:disabled, [data-unavailable])) {
+    background: var(--lobe-color-fill-quaternary);
+    background-clip: content-box;
+  }
+  button:not([data-selected], [data-in-range], :disabled, [data-unavailable]):hover {
+    background: var(--lobe-color-fill-tertiary);
+  }
+  button[data-selected] {
+    font-weight: 600;
+    color: var(--lobe-color-bg-container);
+    background: var(--lobe-color-text);
+  }
+}
+
+.lobe-range-popup {
+  button[data-selected]:not([data-in-range]) {
+    color: inherit;
+    background: transparent;
+  }
+  button[data-in-range] {
+    color: inherit;
+    background: var(--lobe-color-fill-secondary);
+  }
+  button:is([data-range-start], [data-range-end]) {
+    background: var(--lobe-color-text);
+    color: var(--lobe-color-bg-container);
+  }
+  .lobe-range-clear {
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+}
+
+.lobe-date-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+
+  h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+  button {
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+    color: var(--lobe-color-text-secondary);
+  }
+}

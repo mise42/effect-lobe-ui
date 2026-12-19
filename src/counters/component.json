@@ -1,0 +1,5 @@
+{
+  "title": "数字动画与计时",
+  "exports": ["AnimatedNumber", "ElapsedTime"],
+  "types": ["AnimatedNumberProps", "ElapsedTimeProps", "ElapsedTimeValue", "ElapsedTimeFormat"]
+}

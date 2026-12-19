@@ -1,0 +1,13 @@
+{
+  "title": "滚动区域",
+  "exports": [
+    "ScrollArea",
+    "ScrollAreaRoot",
+    "ScrollAreaViewport",
+    "ScrollAreaContent",
+    "ScrollAreaScrollbar",
+    "ScrollAreaThumb",
+    "ScrollAreaCorner"
+  ],
+  "types": ["ScrollAreaOptions", "ScrollAreaParts", "ScrollAreaFadeOrientation"]
+}

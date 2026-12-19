@@ -1,0 +1,31 @@
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+}
+.controls-stack label {
+  color: var(--lobe-color-text-secondary);
+  font-size: 12px;
+}
+.controls-out {
+  color: var(--lobe-color-text-secondary);
+  font-size: 12px;
+}
+.controls-collapse button svg {
+  transition: transform 150ms var(--lobe-motion-ease-out);
+}
+.controls-collapse [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.controls-panel {
+  padding: 8px 12px;
+  color: var(--lobe-color-text-secondary);
+  font-size: 13px;
+}

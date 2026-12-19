@@ -1,0 +1,5 @@
+{
+  "title": "滚动阴影与遮罩",
+  "exports": ["ScrollShadow", "MaskShadow"],
+  "types": ["ScrollShadowOptions", "ScrollShadowVisibility", "MaskShadowOptions"]
+}

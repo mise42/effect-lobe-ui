@@ -1,0 +1,7 @@
+{
+  "title": "加载与进度",
+  "order": 150,
+  "exports": ["Spin", "LoadingDots", "Skeleton", "Progress", "Empty"],
+  "upstream": { "LoadingDots": "chat/LoadingDots" },
+  "types": ["EmptyAction"]
+}

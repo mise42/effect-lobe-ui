@@ -1,0 +1,8 @@
+.effect-lobe-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--lobe-form-gap, 12px);
+  color: var(--lobe-color-text);
+  font-size: 14px;
+}

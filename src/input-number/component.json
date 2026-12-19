@@ -1,0 +1,5 @@
+{
+  "title": "数字输入",
+  "exports": ["InputNumber"],
+  "types": ["InputNumberFormat", "InputNumberSize", "InputNumberVariant"]
+}

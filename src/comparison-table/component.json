@@ -1,0 +1,11 @@
+{
+  "title": "对比表",
+  "exports": ["ComparisonTable"],
+  "types": [
+    "ComparisonTableClassNames",
+    "ComparisonTableProps",
+    "ComparisonTableRow",
+    "ComparisonTableStyles",
+    "ComparisonTableValue"
+  ]
+}

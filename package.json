@@ -1,0 +1,69 @@
+{
+  "name": "effect-lobe-ui",
+  "packageManager": "pnpm@12.30.1",
+  "version": "2.0.0-rc.1",
+  "scripts": {
+    "test": "node tests/coverage.mjs && node tests/boundary.mjs && node tests/scenarios.mjs && node test.mjs && node tests/components.mjs",
+    "test:components": "node tests/components.mjs",
+    "test:package": "node tests/package.mjs",
+    "dev": "vite --config vite.dev.mjs",
+    "build:lib": "vp run library",
+    "prepack": "vp run library",
+    "pack:ready": "vp run library && node prebuilt.mjs",
+    "build": "vp run site",
+    "check": "vp run types",
+    "check:effect": "vp run library && pnpm dlx @effect/tsgo@0.78.0 tsrs@7.1.0-rc.3 --noEmit -p tsconfig.effect.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mise42/effect-lobe-ui"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "license": "MIT",
+  "type": "module",
+  "peerDependencies": {
+    "effect": "~4.2.1",
+    "effect-table": "0.3.0"
+  },
+  "devDependencies": {
+    "effect": "4.2.1",
+    "effect-table": "0.3.0",
+    "@lobehub/ui": "6.31.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.94.0",
+    "motion": "^15.0.3",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsrs": "7.1.0-rc.5",
+    "typescript": "5.9",
+    "vite": "8.4.4",
+    "vite-plus": "1.11.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/src/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./style.css": "./lib/style.css"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/style.css",
+    "lib/types/lib/entry.d.ts",
+    "lib/types/src/index.d.ts",
+    "lib/types/src/*/index.d.ts",
+    "/LICENSE",
+    "/LICENSE.lobe-ui",
+    "/THIRD_PARTY_NOTICES.md"
+  ]
+}

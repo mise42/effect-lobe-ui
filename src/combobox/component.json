@@ -1,0 +1,5 @@
+{
+  "title": "组合框",
+  "exports": ["Combobox"],
+  "types": ["ComboboxOption", "ComboboxTexts"]
+}

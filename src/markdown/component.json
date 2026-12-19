@@ -1,0 +1,5 @@
+{
+  "title": "Markdown",
+  "exports": ["Markdown"],
+  "types": ["MarkdownProps"]
+}

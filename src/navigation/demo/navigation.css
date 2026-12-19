@@ -1,0 +1,13 @@
+/* Page chrome for src/navigation/demo.html. Shared by both sides, so it never styles the compared components. */
+#matrix .narrow {
+  width: 280px;
+  max-width: 100%;
+}
+.log {
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+#matrix > section > h2 small {
+  flex: none;
+}

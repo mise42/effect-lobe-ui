@@ -1,0 +1,29 @@
+.lobe-hotkey,
+.lobe-hotkey__kbd {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.lobe-hotkey__kbd {
+  justify-content: center;
+  gap: 6px;
+}
+.lobe-hotkey[data-inverse-theme] .lobe-hotkey__kbd {
+  background-color: color-mix(in srgb, var(--lobe-color-bg-container) 16%, transparent);
+  color: var(--lobe-color-text-tertiary);
+}
+[data-theme='dark'] .lobe-hotkey[data-inverse-theme] .lobe-hotkey__kbd {
+  background-color: color-mix(in srgb, var(--lobe-color-bg-container) 8%, transparent);
+}
+.el-hotkey-modifier svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+.el-hotkey-mouse svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.el-hotkey-shift svg {
+  width: 1.15em;
+  height: 1.15em;
+}

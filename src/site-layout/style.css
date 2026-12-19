@@ -1,0 +1,26 @@
+/* Keep the same mounted slots when crossing Lobe's screenXSMax. */
+@media (max-width: 575px) {
+  .el-site-header > .lobe-header__logo {
+    flex: 1;
+    overflow: hidden;
+  }
+  .el-site-header > .lobe-header__nav {
+    order: -1;
+    flex: 0;
+    overflow: visible;
+    margin-left: 0;
+  }
+  .el-site-header > .lobe-header__actions {
+    flex: 0;
+    flex-direction: column;
+    justify-content: normal;
+    z-index: auto;
+  }
+  .el-site-header > .lobe-header__actions > div {
+    display: contents;
+  }
+}
+
+.el-burger-body {
+  padding: 8px 12px;
+}

@@ -1,0 +1,11 @@
+.el-action-icon.el-carousel-arrow {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--lobe-color-bg-container);
+}
+
+.lobe-carousel[data-layout='scroll'] .el-carousel-arrow:disabled {
+  opacity: 0;
+}

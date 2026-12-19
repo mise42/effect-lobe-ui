@@ -1,0 +1,5 @@
+{
+  "title": "变更统计",
+  "exports": ["DiffStat"],
+  "types": ["DiffStatKind", "DiffStatProps"]
+}

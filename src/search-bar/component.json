@@ -1,0 +1,5 @@
+{
+  "title": "搜索栏",
+  "exports": ["SearchBar"],
+  "types": ["SearchBarSize", "SearchBarVariant"]
+}

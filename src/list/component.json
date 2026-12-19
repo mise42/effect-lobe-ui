@@ -1,0 +1,15 @@
+{
+  "title": "列表与滑动高亮",
+  "exports": ["List", "GlideHighlight", "A"],
+  "types": [
+    "ListProps",
+    "ListItem",
+    "ListItemType",
+    "ListDividerType",
+    "ListClickInfo",
+    "ListExtraRenderInfo",
+    "ListMarker",
+    "ListSemanticName",
+    "GlideHighlightProps"
+  ]
+}

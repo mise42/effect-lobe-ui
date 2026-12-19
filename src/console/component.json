@@ -1,0 +1,18 @@
+{
+  "title": "认证布局与控制台导航",
+  "exports": ["AuthLayout", "ConsoleShell", "ConsoleBrand", "ConsoleNav"],
+  "types": [
+    "AuthLayoutProps",
+    "ConsoleShellProps",
+    "ConsoleLinkProps",
+    "ConsoleNavItem",
+    "ConsoleNavGroup",
+    "ConsoleNavProps"
+  ],
+  "upstream": {
+    "AuthLayout": "dashboard/AuthLayout",
+    "ConsoleShell": "dashboard/ConsoleShell",
+    "ConsoleBrand": "dashboard/ConsoleBrand",
+    "ConsoleNav": "dashboard/ConsoleNav"
+  }
+}

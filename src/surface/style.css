@@ -1,0 +1,20 @@
+/* Keep Block's frame in normal flow, including trailing table margins from Lobe's style.css. */
+.effect-block.lobe-dashboard-surface {
+  position: static;
+  display: block;
+  border-radius: var(--lobe-border-radius-lg);
+  background-color: var(--lobe-surface-bg);
+}
+@scope ([data-theme='dark']) to ([data-theme='light']) {
+  .effect-block.lobe-dashboard-surface {
+    --lobe-surface-bg: var(--lobe-color-fill-quaternary);
+    --lobe-surface-bg-solid: color-mix(
+      in srgb,
+      #fff 2%,
+      var(--lobe-surface-canvas, var(--lobe-color-bg-container))
+    );
+  }
+}
+.lobe-dashboard-surface .effect-block.lobe-dashboard-surface {
+  background-color: transparent;
+}

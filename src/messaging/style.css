@@ -1,0 +1,384 @@
+/* Tooltip and Toast, matched to @lobehub/ui 6.31.0 (Tooltip/style.ts, Toast/style.ts). */
+
+.el-tooltip-root,
+.el-tooltip-group,
+.el-toast-host {
+  display: contents;
+}
+
+/* The kit's positioner is a manual popover: drop the browser's popover box. */
+.el-tooltip-positioner {
+  --el-tooltip-shift-x: 0;
+  --el-tooltip-shift-y: -3px;
+  z-index: 114514;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  max-width: min(320px, var(--available-width, 320px));
+}
+
+.el-tooltip-positioner[data-side='top'] {
+  --el-tooltip-shift-y: 3px;
+}
+.el-tooltip-positioner[data-side='left'] {
+  --el-tooltip-shift-x: 3px;
+  --el-tooltip-shift-y: 0;
+}
+.el-tooltip-positioner[data-side='right'] {
+  --el-tooltip-shift-x: -3px;
+  --el-tooltip-shift-y: 0;
+}
+
+.el-tooltip-positioner[data-anchor-hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.el-tooltip {
+  position: relative;
+  box-sizing: border-box;
+  max-width: var(--available-width, 320px);
+  border-radius: var(--lobe-border-radius-sm);
+  background-color: var(--lobe-color-bg-elevated);
+  box-shadow: var(--lobe-box-shadow-tertiary), var(--lobe-ring);
+  color: var(--lobe-color-text-label);
+  font-size: var(--lobe-font-size-sm);
+  line-height: 1.2;
+  transform-origin: var(--transform-origin);
+  user-select: none;
+  transition:
+    opacity 160ms cubic-bezier(0.33, 1, 0.68, 1),
+    transform 280ms var(--lobe-motion-spring-bouncy);
+}
+
+@starting-style {
+  .el-tooltip[data-open]:not([data-instant]) {
+    opacity: 0;
+    transform: translate3d(var(--el-tooltip-shift-x), var(--el-tooltip-shift-y), 0) scale(0.97);
+  }
+}
+
+.el-tooltip[data-instant] {
+  transition: none;
+}
+
+.el-tooltip-content {
+  position: relative;
+  box-sizing: border-box;
+  max-width: calc(320px - 2px);
+  padding: 4px 8px;
+  overflow: clip;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* An 8 × 4 notch; the kit places it along the edge. */
+.el-tooltip-arrow {
+  display: flex;
+  width: 8px;
+  height: 4px;
+  pointer-events: none;
+}
+
+.el-tooltip-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--lobe-color-bg-elevated);
+}
+
+.el-tooltip-arrow-stroke {
+  fill: none;
+  stroke: var(--lobe-color-border-secondary);
+}
+
+.el-tooltip-arrow[data-side='top'] {
+  bottom: -4px;
+  rotate: 180deg;
+}
+.el-tooltip-arrow[data-side='bottom'] {
+  top: -4px;
+}
+.el-tooltip-arrow[data-side='left'] {
+  right: -6px;
+  rotate: 90deg;
+}
+.el-tooltip-arrow[data-side='right'] {
+  left: -6px;
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-tooltip {
+    transition: none;
+  }
+}
+
+/* Toast viewport: fixed to a corner in the top layer, or absolute inside a
+   positioned ancestor when drawn in place. */
+.el-toast-viewport {
+  --el-toast-offset-x: var(--toast-viewport-offset-x, 16px);
+  --el-toast-offset-y: var(--toast-viewport-offset-y, 16px);
+  position: absolute;
+  inset: auto;
+  z-index: 100000;
+  width: var(--toast-width, 360px);
+  max-width: calc(100% - var(--el-toast-offset-x) * 2);
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  outline: 0;
+}
+
+.el-toast-viewport[popover] {
+  position: fixed;
+  max-width: calc(100vw - var(--el-toast-offset-x) * 2);
+}
+
+@media (width <= 480px) {
+  .el-toast-viewport[popover] {
+    width: calc(100vw - var(--el-toast-offset-x) * 2);
+  }
+}
+
+.el-toast-viewport[data-position^='bottom'] {
+  bottom: var(--el-toast-offset-y);
+}
+.el-toast-viewport[data-position^='top'] {
+  top: var(--el-toast-offset-y);
+}
+.el-toast-viewport[data-position$='left'] {
+  left: var(--el-toast-offset-x);
+}
+.el-toast-viewport[data-position$='right'] {
+  right: var(--el-toast-offset-x);
+}
+.el-toast-viewport:is([data-position='top'], [data-position='bottom']) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.el-toast {
+  --toast-collapsed-height: var(--toast-frontmost-height, var(--toast-height));
+  --toast-gap: 12px;
+  --toast-peek: 12px;
+  --toast-scale: calc(1 - var(--toast-index) * 0.05);
+  --toast-shrink: calc(1 - var(--toast-scale));
+  position: absolute;
+  inset-inline: 0;
+  z-index: calc(1000 - var(--toast-index));
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--toast-collapsed-height);
+  padding: 12px 16px;
+  border-radius: var(--toast-border-radius, var(--lobe-border-radius-lg));
+  background-clip: padding-box;
+  background-color: var(--lobe-color-bg-elevated);
+  box-shadow: var(--lobe-box-shadow-secondary), var(--lobe-ring);
+  color: var(--lobe-color-text);
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition-property: transform, opacity, height;
+  transition-duration: 0.4s, 0.4s, 0.15s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease, ease;
+}
+
+.el-toast:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+
+.el-toast[data-expanded] {
+  height: var(--toast-height);
+}
+
+.el-toast:is([data-limited], [data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.el-toast[data-swiping] {
+  transition: none;
+}
+
+.el-toast[data-position^='bottom'] {
+  inset-block: auto 0;
+  transform-origin: bottom center;
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(
+      calc(
+        var(--toast-swipe-movement-y, 0px) - (var(--toast-index) * var(--toast-peek)) -
+          (var(--toast-shrink) * var(--toast-collapsed-height))
+      )
+    )
+    scale(var(--toast-scale));
+}
+
+.el-toast[data-position^='bottom'][data-expanded]:not([data-starting-style], [data-ending-style]) {
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(
+      calc(
+        var(--toast-swipe-movement-y, 0px) + var(--toast-offset-y) * -1 + var(--toast-index) *
+          var(--toast-gap) * -1
+      )
+    )
+    scale(1);
+}
+
+.el-toast[data-position^='bottom']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(150%);
+}
+
+.el-toast[data-position^='top'] {
+  inset-block: 0 auto;
+  transform-origin: top center;
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(
+      calc(
+        var(--toast-swipe-movement-y, 0px) + (var(--toast-index) * var(--toast-peek)) +
+          (var(--toast-shrink) * var(--toast-collapsed-height))
+      )
+    )
+    scale(var(--toast-scale));
+}
+
+.el-toast[data-position^='top'][data-expanded]:not([data-starting-style], [data-ending-style]) {
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(
+      calc(var(--toast-swipe-movement-y, 0px) + var(--toast-offset-y) + var(--toast-index) * var(--toast-gap))
+    )
+    scale(1);
+}
+
+.el-toast[data-position^='top']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(-150%);
+}
+
+/* Bridges the gaps between expanded toasts so the stack stays hovered. */
+.el-toast::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: calc(var(--toast-gap) + var(--toast-peek) + 8px);
+}
+.el-toast[data-position^='bottom']::after {
+  top: 100%;
+}
+.el-toast[data-position^='top']::after {
+  bottom: 100%;
+}
+
+.el-toast-content {
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+
+.el-toast-content[data-behind]:not([data-expanded]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.el-toast-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.el-toast-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  /* Lobe centres the 18px icon on the 21px first line. */
+  height: 21px;
+  color: var(--lobe-color-text);
+}
+.el-toast[data-type='error'] .el-toast-icon {
+  color: var(--lobe-color-error);
+}
+.el-toast[data-type='info'] .el-toast-icon {
+  color: var(--lobe-color-info);
+}
+.el-toast[data-type='loading'] .el-toast-icon {
+  color: var(--lobe-color-primary);
+}
+.el-toast[data-type='success'] .el-toast-icon {
+  color: var(--lobe-color-success);
+}
+.el-toast[data-type='warning'] .el-toast-icon {
+  color: var(--lobe-color-warning);
+}
+
+.el-toast-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.el-toast-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.el-toast-title {
+  margin: 0;
+  color: var(--lobe-color-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.el-toast-description {
+  margin: 4px 0 0;
+  color: var(--lobe-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.el-toast-description[data-standalone] {
+  margin: 0;
+  color: var(--lobe-color-text);
+}
+
+.el-toast-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--lobe-border-radius-sm);
+  background-color: transparent;
+  color: var(--lobe-color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.el-toast-close:hover {
+  background-color: var(--lobe-color-fill-secondary);
+  color: var(--lobe-color-text);
+}
+
+.el-toast-close:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-toast,
+  .el-toast-content {
+    transition: none;
+  }
+}

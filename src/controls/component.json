@@ -1,0 +1,6 @@
+{
+  "title": "基础控件",
+  "order": 130,
+  "exports": ["Button", "Input", "InputPassword", "Segmented"],
+  "types": ["SegmentedOption"]
+}

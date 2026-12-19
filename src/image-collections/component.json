@@ -1,0 +1,5 @@
+{
+  "title": "图片网格、画廊与选择",
+  "exports": ["ImageGrid", "ImageGallery", "ImageSelect", "PreviewGroup"],
+  "types": ["ImageGridItem", "ImageGalleryItem", "ImageSelectItem"]
+}

@@ -1,0 +1,32 @@
+.lobe-header strong,
+#theme {
+  white-space: nowrap;
+}
+.mode,
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mode button,
+.tile {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  border-radius: 10px;
+  padding: 16px;
+}
+.mode button {
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.mode button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.tile small {
+  color: var(--accent);
+}
+main > p {
+  margin: 24px 0 12px;
+}

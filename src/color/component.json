@@ -1,0 +1,5 @@
+{
+  "title": "颜色选择",
+  "exports": ["ColorSwatches", "ColorPicker"],
+  "types": ["ColorSwatchesProps", "ColorPickerProps"]
+}

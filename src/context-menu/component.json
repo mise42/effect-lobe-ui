@@ -1,0 +1,5 @@
+{
+  "title": "右键菜单",
+  "exports": ["ContextMenuHost", "ContextMenuTrigger"],
+  "types": ["ContextMenuItem", "ContextMenuCheckboxItem", "ContextMenuSwitchItem"]
+}

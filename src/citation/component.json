@@ -1,0 +1,5 @@
+{
+  "title": "来源引用",
+  "exports": ["Citation"],
+  "types": ["CitationProps", "CitationTexts"]
+}

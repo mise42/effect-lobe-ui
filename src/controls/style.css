@@ -1,0 +1,32 @@
+/* Lobe slides an indicator measured in JS under the pressed segment; this paints the same surface on it. */
+.lobe-segmented__item[data-effect-segment][data-pressed] {
+  background-color: var(--lobe-color-bg-elevated);
+}
+
+.lobe-segmented__item[data-effect-segment] {
+  transition:
+    color 120ms var(--lobe-motion-ease-out),
+    transform 120ms var(--lobe-motion-ease-out),
+    background-color 240ms var(--lobe-motion-ease-out);
+}
+
+/* Like TextArea, let the host change themes without remounting the field. */
+[data-theme='dark'] .lobe-input:not([data-variant]) {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-tertiary);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .lobe-input:not([data-variant]):hover:not(:focus-within) {
+  border-color: transparent;
+  background-color: var(--lobe-color-fill-secondary);
+}
+
+/* A number outside min/max, or off its step, fails native validation; show it before submitting. */
+.lobe-input:has(> input[type='number']:invalid) {
+  border-color: var(--lobe-color-error);
+}
+
+.lobe-input > input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}

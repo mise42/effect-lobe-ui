@@ -1,0 +1,6 @@
+{
+  "title": "图标与浮层",
+  "order": 70,
+  "exports": ["ActionIcon", "Icon", "Popover"],
+  "types": ["IconNode", "IconSize", "PopoverPlacement"]
+}

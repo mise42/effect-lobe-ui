@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Floating Lab · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>Floating Lab<button id="theme" aria-pressed="false">Dark</button></header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>拖动浮窗边缘调整大小，或拖动底部面板的标题栏切换高度。</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section>
+          <h2><small>01</small>FloatingPanel<br />FloatingSheet</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+      </div>
+      <footer>
+        <a href="?native">Effect only ↗</a><a href="?locked">仅按钮关闭</a><a href="?inline">内嵌模式</a
+        ><a href="?mask">遮罩</a><a href="?">默认</a>
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

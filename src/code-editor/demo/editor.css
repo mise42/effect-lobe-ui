@@ -1,0 +1,14 @@
+.editor-samples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.editor-keyword {
+  color: var(--lobe-purple-10);
+}
+
+.editor-string {
+  color: var(--lobe-green-10);
+}

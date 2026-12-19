@@ -1,0 +1,14 @@
+.upload-sample {
+  display: grid;
+  gap: 12px;
+}
+.upload-sample > div:not(.lobe-upload) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.upload-sample output {
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}

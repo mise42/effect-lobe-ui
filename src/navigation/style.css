@@ -1,0 +1,370 @@
+/*
+ * Tabs, Breadcrumb and Steps from @lobehub/ui 6.31.0, written out from their StyleX sources
+ * (Tabs/style.ts, Breadcrumb/style.ts, Steps/style.ts). Kit Tabs sets `data-orientation` on every
+ * part and the same `--active-tab-*` variables as Base UI, so the indicator rules carry over.
+ */
+
+/* Tabs */
+.el-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+.el-tabs[data-orientation='vertical'] {
+  flex-direction: row;
+}
+
+.el-tabs-list {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+}
+.el-tabs-list[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* Wider than its container, a horizontal list scrolls on its own instead of widening the page. */
+.el-tabs-list[data-orientation='horizontal'] {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.el-tabs-list[data-variant='rounded'] {
+  align-self: flex-start;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--lobe-border-radius-lg);
+  background-color: var(--lobe-color-bg-layout);
+}
+.el-tabs-list[data-variant='rounded'][data-orientation='vertical'] {
+  align-self: stretch;
+}
+.el-tabs-list[data-variant='square'] {
+  gap: 16px;
+  box-shadow: inset 0 -1px 0 var(--lobe-color-border-secondary);
+}
+.el-tabs-list[data-variant='square'][data-orientation='vertical'] {
+  box-shadow: inset -1px 0 0 var(--lobe-color-border-secondary);
+}
+
+.el-tabs-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--lobe-color-text-secondary);
+  font-family: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 120ms var(--lobe-motion-ease-out),
+    transform 120ms var(--lobe-motion-ease-out);
+}
+.el-tabs-tab:hover:not([data-disabled]) {
+  color: var(--lobe-color-text);
+}
+.el-tabs-tab[data-active]:not(:hover):not([data-disabled]) {
+  color: var(--lobe-color-primary);
+}
+.el-tabs-tab[data-disabled] {
+  color: var(--lobe-color-text-disabled);
+  cursor: not-allowed;
+}
+.el-tabs-tab:active:not([data-disabled]) {
+  transform: scale(0.98);
+}
+.el-tabs-tab:focus-visible,
+.el-tabs-panel:focus-visible,
+.el-breadcrumb-link:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lobe-color-info) 90%, transparent);
+  outline-offset: 2px;
+}
+/* Inside the scrolling list a ring outside the tab would be clipped. */
+.el-tabs-list[data-orientation='horizontal'] > .el-tabs-tab:focus-visible {
+  outline-offset: -2px;
+}
+.el-tabs-tab[data-size='small'] {
+  height: 26px;
+  padding-inline: 10px;
+  border-radius: var(--lobe-border-radius);
+  font-size: 12px;
+}
+.el-tabs-tab[data-size='middle'] {
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: var(--lobe-border-radius);
+  font-size: 13px;
+}
+.el-tabs-tab[data-size='large'] {
+  height: 36px;
+  padding-inline: 16px;
+  border-radius: var(--lobe-border-radius);
+  font-size: 14px;
+}
+.el-tabs-tab[data-variant='point'] {
+  height: auto;
+  padding-block: 8px 14px;
+}
+.el-tabs-tab[data-variant='square'] {
+  height: auto;
+  padding-block: 8px;
+  border-radius: 0;
+}
+
+.el-tabs-indicator {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transition-property: inset-inline-start, inset-block-start, width, height, transform;
+  transition-duration: 240ms;
+  transition-timing-function: var(--lobe-motion-ease-out);
+}
+.el-tabs-indicator[data-variant='rounded'] {
+  inset-block-start: var(--active-tab-top);
+  inset-inline-start: var(--lobe-tabs-indicator-start, var(--active-tab-left));
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  border-radius: var(--lobe-border-radius);
+  background-color: var(--lobe-color-bg-elevated);
+  box-shadow: var(--lobe-box-shadow-tertiary);
+}
+.el-tabs-indicator[data-variant='square'] {
+  inset-block-end: 0;
+  inset-inline-start: var(--lobe-tabs-indicator-start, var(--active-tab-left));
+  width: var(--active-tab-width);
+  height: 2px;
+  background-color: var(--lobe-color-primary);
+}
+.el-tabs-indicator[data-variant='point'] {
+  inset-block-end: 6px;
+  inset-inline-start: calc(
+    var(--lobe-tabs-indicator-start, var(--active-tab-left)) + var(--active-tab-width) / 2 - 2.5px
+  );
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--lobe-color-primary);
+}
+
+.el-tabs-panel {
+  padding-block-start: 12px;
+  border-radius: var(--lobe-border-radius);
+  outline: none;
+}
+/* Kit keeps the outgoing panel mounted until its transition settles. */
+.el-tabs-panel[data-ending-style] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-tabs-tab,
+  .el-tabs-indicator {
+    transition-duration: 0s;
+  }
+}
+
+/* Breadcrumb */
+.el-breadcrumb {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.el-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.el-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--lobe-color-text-description);
+}
+.el-breadcrumb-item[aria-current='page'] {
+  color: var(--lobe-color-text);
+  font-weight: 500;
+}
+.el-breadcrumb-link {
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.el-breadcrumb-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.el-breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lobe-color-text-quaternary);
+}
+
+/* Steps */
+.el-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.el-steps[data-orientation='horizontal'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.el-steps[data-orientation='vertical'] {
+  display: flex;
+  flex-direction: column;
+}
+.el-steps[data-orientation='horizontal'] > .el-steps-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.el-steps[data-orientation='horizontal'] > .el-steps-item[data-last] {
+  flex: none;
+}
+.el-steps[data-orientation='vertical'] > .el-steps-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  padding-block-end: 18px;
+}
+.el-steps[data-orientation='vertical'] > .el-steps-item[data-last] {
+  padding-block-end: 0;
+}
+
+.el-steps-indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--lobe-color-border);
+  border-radius: 50%;
+  color: var(--lobe-color-text-description);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.el-steps-indicator[data-status='error'] {
+  border-color: var(--lobe-color-error);
+  color: var(--lobe-color-error);
+}
+.el-steps-indicator[data-status='finish'] {
+  border-color: var(--lobe-color-primary);
+  color: var(--lobe-color-primary);
+}
+.el-steps-indicator[data-status='guide'] {
+  color: var(--lobe-color-text-secondary);
+}
+.el-steps-indicator[data-status='process'] {
+  border-color: var(--lobe-color-primary);
+  background-color: var(--lobe-color-primary);
+  color: var(--lobe-color-bg-container);
+}
+.el-steps[data-variant='dot'] .el-steps-indicator {
+  width: 7px;
+  height: 7px;
+  margin-block-start: 8px;
+  border: none;
+  background-color: var(--lobe-color-text-quaternary);
+}
+.el-steps[data-variant='dot'] .el-steps-indicator:is([data-status='process'], [data-status='finish']) {
+  background-color: var(--lobe-color-primary);
+}
+
+.el-steps-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.el-steps-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.el-steps-title {
+  color: var(--lobe-color-text-description);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.el-steps-title:is([data-status='finish'], [data-status='guide'], [data-status='process']) {
+  color: var(--lobe-color-text);
+}
+.el-steps-title[data-status='process'] {
+  font-weight: 500;
+}
+.el-steps-title[data-status='error'] {
+  color: var(--lobe-color-error);
+}
+/* Lobe lets a squeezed horizontal title run into the next step; cut it off with an ellipsis instead. */
+.el-steps[data-orientation='horizontal'] .el-steps-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.el-steps[data-orientation='vertical'] .el-steps-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.el-steps-time {
+  flex-shrink: 0;
+  color: var(--lobe-color-text-description);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.el-steps-description {
+  color: var(--lobe-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.el-steps-connector {
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background-color: var(--lobe-color-border-secondary);
+}
+.el-steps-connector[data-status='finish'] {
+  background-color: var(--lobe-color-primary);
+}
+.el-steps[data-orientation='vertical'] .el-steps-connector {
+  position: absolute;
+  inset-block: 26px 4px;
+  inset-inline-start: 11px;
+  width: 1px;
+  min-width: 0;
+  height: auto;
+}
+.el-steps[data-orientation='vertical'][data-variant='dot'] .el-steps-connector {
+  inset-block-start: 20px;
+  inset-inline-start: 3px;
+}
