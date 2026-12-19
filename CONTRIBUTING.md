@@ -40,7 +40,7 @@
 
 ## npm 发布
 
-`.github/workflows/publish.yml` 仅接受版本标签（如 `v2.0.0-rc.1`）或手动运行。手动运行请选择默认分支或匹配当前版本的标签。工作流校验版本、按锁文件构建并在独立项目验证预构建包。发布任务只接收已验证的 tgz，不执行依赖安装或包脚本。预发布版使用 `next`，正式版使用 `latest`。
+`.github/workflows/publish.yml` 仅接受版本标签（如 `v0.1.0`）或手动运行。手动运行请选择默认分支或匹配当前版本的标签。工作流校验版本、按锁文件构建并在独立项目验证预构建包。发布任务只接收已验证的 tgz，不执行依赖安装或包脚本。预发布版使用 `next`，正式版使用 `latest`。
 
 首次发布前须在 npm 为该包配置 GitHub Actions Trusted Publisher，工作流文件名为 `publish.yml`，环境名留空，允许 `npm publish`。不要配置长期凭据。新包需要维护者先完成包名注册，详见 [npm 暂存发布](https://docs.npmjs.com/staged-publishing/) 和 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。
 
