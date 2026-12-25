@@ -24,6 +24,7 @@ const samples = {
       <Spin />
       <Spin size="large" />
       <Spin percent={60} size="large" />
+      <Spin size="large" variant="network" />
     </div>
   ),
   LoadingDots: () => (

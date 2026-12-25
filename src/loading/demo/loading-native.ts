@@ -46,6 +46,7 @@ export const SpinDemo = still('SpinDemo', (h) =>
       Spin(h, {}),
       Spin(h, { size: 'large' }),
       Spin(h, { size: 'large', percent: 60, key: 'ring' }),
+      Spin(h, { size: 'large', variant: 'network' }),
     ),
 )
 

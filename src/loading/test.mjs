@@ -28,8 +28,13 @@ async function checks(page) {
 
   // Spin: a polite status that reads its label; the glyph is hidden; aria-busy stays off the status.
   const spins = native('Spin').locator('[role="status"]')
-  assert.equal(await spins.count(), 3)
+  assert.equal(await spins.count(), 4)
   assert.equal(await spins.first().textContent(), '加载中')
+  // The network glyph: a 3×3 node grid joined layer to layer, drawn instead of the turning arc.
+  const network = spins.nth(3)
+  assert.equal(await network.locator('i').count(), 12)
+  assert.equal(await network.locator('line').count(), 18)
+  assert.equal(await network.locator('.lobe-loading-spin-glyph[data-spinning]').count(), 0)
   assert.equal(await spins.first().getAttribute('aria-busy'), null)
   assert.equal(
     await spins
@@ -164,6 +169,7 @@ async function checks(page) {
   const moving = {
     dots: native('LoadingDots'),
     spin: native('Spin').locator('.lobe-loading-spin-glyph').first(),
+    network: native('Spin').locator('[role="status"]').nth(3),
     fade: native('Skeleton').locator('[data-animated="fade"]').first(),
     sweep: native('Skeleton').locator('[data-animated="sweep"]'),
     slide: line.locator('.lobe-loading-progress-bar'),

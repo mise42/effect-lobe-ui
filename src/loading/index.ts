@@ -93,6 +93,58 @@ export function LoadingDots<Msg>(
 
 const spinSizes = { small: 14, middle: 20, large: 32 } as const
 
+// Lobe's NetworkGlyph: drawn in a 100-unit box and scaled down, with node and particle sizes
+// kept above a visible floor.
+const layers = [0, 1, 2]
+const unit = 25
+function networkGlyph<Msg>(h: Html.H<Msg>, px: number) {
+  const floor = (units: number, min: number) => Math.max(units, (min * 100) / px)
+  const line = (h as unknown as Record<'line', { attrs: (attrs: Record<string, string>) => Html.SvgElement<Msg> }>).line
+  return h.span
+    .class(dots.network.root)
+    .style({ width: `${px}px`, height: `${px}px` })
+    .children(
+      h.span
+        .class(dots.network.box)
+        .style({
+          '--spin-node-size': `${floor(6, 2)}px`,
+          '--spin-particle-size': `${floor(3, 1.5)}px`,
+          transform: `scale(${px / 100})`,
+        })
+        .children(
+          h.svg.class(dots.network.lines).attr('viewBox', '0 0 100 100').children(
+            ...layers.slice(0, -1).flatMap((layer) =>
+              layers.flatMap((from) =>
+                layers.map((to) =>
+                  line.attrs({
+                    class: dots.network.line,
+                    x1: String(unit + layer * unit),
+                    x2: String(unit + (layer + 1) * unit),
+                    y1: String(unit + from * unit),
+                    y2: String(unit + to * unit),
+                  }),
+                ),
+              ),
+            ),
+          ),
+          ...layers.flatMap((layer, column) =>
+            layers.map((row) =>
+              h.i.class(dots.network.node).style({
+                animationDelay: `${(column * 3 + row) * 0.2}s`,
+                left: `${unit + layer * unit}px`,
+                top: `${unit + row * unit}px`,
+              }),
+            ),
+          ),
+          ...[0, 1, 2].map((index) =>
+            h.i.class(dots.network.particle).style({ animationDelay: `${index * 0.6}s` }),
+          ),
+          h.b.class(dots.network.core),
+          h.u.class(dots.network.ring),
+        ),
+    )
+}
+
 /**
  * Lobe Spin. Alone it is a polite status that reads `label`; around `content` it lays a translucent
  * overlay with the glyph and `tip` over it and marks the content busy. With `percent` the glyph is a
@@ -111,6 +163,8 @@ export function Spin<Msg>(
     readonly content?: Content<Msg>
     /** With `percent` the ring is a Kit progress bar: give sibling bars distinct keys. */
     readonly key?: string
+    /** `network` draws Lobe's pulsing node grid instead of the turning arc; `percent` still wins. */
+    readonly variant?: 'default' | 'network'
   },
 ) {
   const size = options.size ?? 'middle'
@@ -120,19 +174,22 @@ export function Spin<Msg>(
   const spinning = options.spinning !== false
   if (!spinning && !wrapped) return null
   const known = typeof options.percent === 'number' && Number.isFinite(options.percent)
+  const network = !known && options.variant === 'network'
   const glyph = h.span
     .class('lobe-loading-spin-glyph')
     .attr('aria-hidden', 'true')
-    .attr('data-spinning', known ? undefined : '')
+    .attr('data-spinning', known || network ? undefined : '')
     .children(
-      known
-        ? ring(h, {
-            diameter,
-            stroke: 2.5,
-            spin: true,
-            percentage: Math.min(100, Math.max(0, options.percent!)),
-          })
-        : Icon(h, { icon: loaderCircle, size: diameter }),
+      network
+        ? networkGlyph(h, diameter)
+        : known
+          ? ring(h, {
+              diameter,
+              stroke: 2.5,
+              spin: true,
+              percentage: Math.min(100, Math.max(0, options.percent!)),
+            })
+          : Icon(h, { icon: loaderCircle, size: diameter }),
     )
   const tip = wrapped && options.tip ? h.span.class('lobe-loading-spin-tip').children(options.tip) : null
   const indicator = (root: ReturnType<typeof h.div.class>) =>
