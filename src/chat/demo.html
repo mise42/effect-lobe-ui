@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat · Lobe UI × Effect</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        Chat messages
+        <button id="theme" aria-pressed="false">Dark</button>
+      </header>
+      <h1>Lobe UI <i>→</i> Effect UI</h1>
+      <p>ChatItem, ChatList, the message editors and TokenTag, with an agent turn built from them.</p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>Lobe UI <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="bubble"><h2>Bubble</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="docs"><h2>Docs</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="states"><h2>Loading · Error</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="editing"><h2>Editing</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="list"><h2>ChatList</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="token"><h2>TokenTag</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="few-shot"><h2>EditableMessageList</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="modal"><h2>MessageModal</h2><div class="reference"></div><div class="effect"></div></section>
+      </div>
+      <h2 class="agent-title">Agent turn <small>Effect UI only</small></h2>
+      <p>Thinking above the answer and a ToolCall inside it, ported from the LobeChat app, with a streamed reply.</p>
+      <section id="agent"></section>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-ui">Lobe UI 6.31.0</a>Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

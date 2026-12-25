@@ -1,0 +1,40 @@
+{
+  "title": "聊天消息",
+  "exports": [
+    "ChatItem",
+    "ChatList",
+    "ChatActionsBar",
+    "EditableMessage",
+    "EditableMessageList",
+    "MessageInput",
+    "MessageModal",
+    "TokenTag"
+  ],
+  "upstream": {
+    "ChatItem": "chat/ChatItem",
+    "ChatList": "chat/ChatList",
+    "ChatActionsBar": "chat/ChatActionsBar",
+    "EditableMessage": "chat/EditableMessage",
+    "EditableMessageList": "chat/EditableMessageList",
+    "MessageInput": "chat/MessageInput",
+    "MessageModal": "chat/MessageModal",
+    "TokenTag": "chat/TokenTag"
+  },
+  "types": [
+    "ChatMetaData",
+    "ChatMessage",
+    "ChatMessageError",
+    "LLMMessage",
+    "ChatItemError",
+    "ChatItemProps",
+    "ChatListProps",
+    "ChatActionsBarProps",
+    "ChatActionsBarTexts",
+    "EditableMessageProps",
+    "EditableMessageListProps",
+    "MessageInputProps",
+    "MessageInputButton",
+    "MessageModalProps",
+    "TokenTagProps"
+  ]
+}

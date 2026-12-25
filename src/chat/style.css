@@ -1,0 +1,193 @@
+/* Lobe UI 6.31 chat (MIT, see LICENSE.lobe-ui). StyleX classes carry Lobe's own rules; these
+   cover what Lobe sets through FlexBasic props, ResizeObserver state and nested components. */
+.lobe-chat-chat-item__content {
+  --lobe-flex-direction: row;
+}
+.lobe-chat-chat-item[data-placement='right'] .lobe-chat-chat-item__content {
+  --lobe-flex-direction: row-reverse;
+}
+.lobe-chat-chat-item__content[data-layout='vertical'],
+.lobe-chat-chat-item[data-variant='docs'] .lobe-chat-chat-item__content {
+  --lobe-flex-direction: column;
+}
+/* Lobe shows the time and actions on hover; keyboard focus reveals them too. */
+.lobe-chat-item:focus-within time,
+.lobe-chat-item:focus-within div[role='menubar']:not(.lobe-chat-item-actions-editing) {
+  pointer-events: unset;
+  opacity: 1;
+}
+.lobe-chat-chat-item__avatar-face {
+  display: block;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+button.lobe-chat-chat-item__avatar-face {
+  cursor: pointer;
+}
+button.lobe-chat-chat-item__avatar-face:focus-visible {
+  outline: 2px solid var(--lobe-color-primary-border);
+  outline-offset: 2px;
+}
+.lobe-chat-chat-item__time {
+  font-variant-numeric: tabular-nums;
+}
+.lobe-chat-chat-item__extra:not(:first-child, :empty) {
+  margin-top: 8px;
+}
+.lobe-chat-chat-item__extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.lobe-chat-chat-item__error-box {
+  --lobe-feedback-alert-accent: var(--lobe-color-error);
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--lobe-border-radius);
+  background-color: color-mix(in srgb, var(--lobe-feedback-alert-accent) 5%, var(--lobe-color-bg-container));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lobe-feedback-alert-accent) 14%, transparent);
+}
+.lobe-chat-chat-item__error-box[data-alert-type='warning'] {
+  --lobe-feedback-alert-accent: var(--lobe-color-warning);
+}
+.lobe-chat-chat-item__error-box[data-alert-type='info'] {
+  --lobe-feedback-alert-accent: var(--lobe-color-info);
+}
+.lobe-chat-chat-item__error-box > .lobe-feedback-alert {
+  background: none;
+  box-shadow: none;
+}
+.lobe-chat-chat-item__error-extra {
+  border-top: 1px solid color-mix(in srgb, var(--lobe-feedback-alert-accent) 14%, transparent);
+}
+.lobe-chat-chat-item__error-extra > summary {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--lobe-color-text-tertiary);
+  cursor: pointer;
+  list-style: none;
+}
+.lobe-chat-chat-item__error-extra > summary::-webkit-details-marker {
+  display: none;
+}
+.lobe-chat-chat-item__error-extra > summary:focus-visible {
+  outline: 2px solid var(--lobe-color-primary-border);
+  outline-offset: -2px;
+}
+.lobe-chat-chat-item__error-extra > summary .el-icon {
+  transition: transform 0.2s;
+}
+.lobe-chat-chat-item__error-extra[open] > summary .el-icon {
+  transform: rotate(90deg);
+}
+.lobe-chat-chat-item__error-detail {
+  padding: 0 12px 10px;
+  font-size: 12px;
+  color: var(--lobe-color-text-secondary);
+}
+
+/* MessageInput and MessageModal */
+.lobe-message-input-editor {
+  width: 100%;
+  min-height: 2.5em;
+}
+.lobe-chat-message-input__editor .lobe-text-area {
+  width: 100%;
+}
+.lobe-chat-message-modal__body {
+  overflow: auto;
+}
+.lobe-chat-message-modal__body .lobe-message-input-editor {
+  min-height: 40vh;
+}
+
+/* ChatActionsBar */
+.lobe-chat-chat-actions-bar .choice-root {
+  display: contents;
+}
+.lobe-chat-chat-actions-bar__menu .choice-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.lobe-chat-chat-actions-bar__menu .choice-item[data-danger] {
+  color: var(--lobe-color-error);
+}
+.lobe-chat-chat-actions-bar__divider {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--lobe-color-border-secondary);
+}
+
+/* EditableMessageList */
+.lobe-chat-editable-message-list__role {
+  flex: none;
+  width: 120px;
+}
+.lobe-chat-editable-message-list__content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 36px;
+  padding: 0 4px 0 11px;
+  background: var(--lobe-color-fill-tertiary);
+  border: 1px solid transparent;
+  border-radius: var(--lobe-border-radius);
+  transition: border-color 0.2s;
+}
+.lobe-chat-editable-message-list__content:focus-within {
+  border-color: var(--lobe-color-primary-border);
+}
+.lobe-chat-editable-message-list__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--lobe-color-text);
+  background: none;
+  border: 0;
+  outline: none;
+}
+.lobe-chat-editable-message-list__input::placeholder {
+  color: var(--lobe-color-text-quaternary);
+}
+.lobe-chat-editable-message-list__suffix {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+.lobe-chat-editable-message-list__delete {
+  flex: none;
+}
+
+/* TokenTag */
+.lobe-chat-token-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lobe-chat-token-tag__track {
+  stroke: var(--lobe-color-fill-secondary);
+}
+.lobe-chat-token-tag__bar {
+  stroke: var(--lobe-color-text);
+  transition: stroke-dasharray 0.3s;
+}
+.lobe-chat-token-tag[data-status='low'] .lobe-chat-token-tag__bar {
+  stroke: var(--lobe-color-warning);
+}
+.lobe-chat-token-tag[data-status='overload'] .lobe-chat-token-tag__bar {
+  stroke: var(--lobe-color-error);
+}
