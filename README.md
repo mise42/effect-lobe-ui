@@ -8,9 +8,9 @@
 
 通过 `pnpm add effect-lobe-ui effect@4.2.1 effect-table@0.3.0` 安装稳定版（`latest`）。包内含预构建的 ESM、声明和 CSS，无需在安装时运行构建脚本。
 
-维护者按下文安装开发依赖后运行 `pnpm run pack:ready`，再用 `pnpm run test:package release/0.1.0/effect-lobe-ui-0.1.0.tgz` 验证。重复构建前请先移走上一次生成的同版本目录。
+维护者按下文安装开发依赖后运行 `pnpm run pack:ready`，再用 `pnpm run test:package release/0.2.0/effect-lobe-ui-0.2.0.tgz` 验证。重复构建前请先移走上一次生成的同版本目录。
 
-宿主运行 `pnpm add effect@4.2.1 effect-table@0.3.0 ./effect-lobe-ui-0.1.0.tgz`，将最后一项替换为本地包路径或经核验的版本附件地址。Git 用户应选取以 `release/<版本>/package/` 内容为根的预构建版本，固定到完整提交 ID。两种方式均不在安装时编译组件库。源码分支需要开发工具，`dist/` 仅供演示，不能代替库包。
+宿主运行 `pnpm add effect@4.2.1 effect-table@0.3.0 ./effect-lobe-ui-0.2.0.tgz`，将最后一项替换为本地包路径或经核验的版本附件地址。Git 用户应选取以 `release/<版本>/package/` 内容为根的预构建版本，固定到完整提交 ID。两种方式均不在安装时编译组件库。源码分支需要开发工具，`dist/` 仅供演示，不能代替库包。
 
 演示中的人物、联系方式和组织均作为虚构示例使用。图片和媒体地址可能触发浏览器请求；Citation 加载站点图标时会向 `icons.duckduckgo.com` 发送目标主机名，视频可以嵌入 YouTube 或 Vimeo 播放器。请勿传入私有主机名或敏感链接。
 

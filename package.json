@@ -1,7 +1,7 @@
 {
   "name": "effect-lobe-ui",
   "packageManager": "pnpm@12.30.1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "test": "node tests/coverage.mjs && node tests/boundary.mjs && node tests/scenarios.mjs && node test.mjs && node tests/components.mjs",
     "test:components": "node tests/components.mjs",
