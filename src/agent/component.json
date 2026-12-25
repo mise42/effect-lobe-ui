@@ -1,0 +1,5 @@
+{
+  "title": "Agent 步骤",
+  "exports": ["Thinking", "ToolCall"],
+  "types": ["ThinkingProps", "ThinkingTexts", "ToolCallProps", "ToolCallStatus", "ToolCallTexts"]
+}

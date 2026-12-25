@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent steps · LobeChat × Effect</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        Agent steps
+        <button id="theme" aria-pressed="false">Dark</button>
+      </header>
+      <h1>LobeChat <i>→</i> Effect UI</h1>
+      <p>
+        The reasoning fold and the tool call row from the LobeChat app. Lobe UI 6.31 has neither, so the reference
+        column rebuilds them from LobeChat's source with Lobe UI.
+      </p>
+      <div id="matrix">
+        <div class="titles">
+          <small>Component</small><strong>LobeChat <small>React 19</small></strong
+          ><strong>Effect UI <small>Native</small></strong>
+        </div>
+        <section id="thinking"><h2>Thinking</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="tools"><h2>ToolCall</h2><div class="reference"></div><div class="effect"></div></section>
+        <section id="intervention">
+          <h2>Approval · Rejected · Skipped · Aborted</h2>
+          <div class="reference"></div>
+          <div class="effect"></div>
+        </section>
+        <section id="compact"><h2>Compact</h2><div class="reference"></div><div class="effect"></div></section>
+      </div>
+      <h2 class="custom-title">Custom views <small>Effect UI only</small></h2>
+      <p>A tool's own result view, switchable with its arguments, and reasoning drawn from any view.</p>
+      <section id="custom"></section>
+      <footer>
+        <a href="?native">Effect only ↗</a
+        ><a href="https://github.com/lobehub/lobe-chat">LobeChat</a>Lobe UI 6.31.0 · Effect 4.2.1
+      </footer>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+/* Agent steps from the LobeChat app (MIT): its Thinking fold and tool call row, which style
+   Lobe UI's Accordion, Block and Text with StyleX in the app. */
+.lobe-agent-status {
+  font-size: 12px;
+}
+.lobe-agent-status:where(.effect-block[data-variant='borderless']) {
+  font-size: 13px;
+}
+.lobe-agent-thinking__spin {
+  display: inline-flex;
+  color: var(--lobe-color-text-description);
+}
+.lobe-agent-thinking__spin .lobe-loading-spin {
+  color: inherit;
+}
+
+/* Thinking */
+.lobe-agent-thinking__title {
+  min-width: 0;
+}
+.lobe-agent-thinking__status {
+  flex: none;
+}
+.lobe-agent-thinking__latest {
+  overflow: hidden;
+  min-width: 0;
+  padding-inline-start: 8px;
+  color: var(--lobe-color-text-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-inline-start: 1px solid var(--lobe-color-border-secondary);
+}
+.lobe-agent-thinking__scroll {
+  overflow: auto;
+  max-height: min(40vh, 320px);
+  padding-block-end: 8px;
+  padding-inline: 8px;
+  color: var(--lobe-color-text-description);
+  overscroll-behavior: contain;
+}
+.lobe-agent-thinking__scroll article * {
+  color: var(--lobe-color-text-description);
+}
+
+/* Compact step rows: no hover fill, no inline padding, 12px titles. */
+.lobe-agent-thinking:has(> .lobe-accordion__item .lobe-agent-thinking__scroll[data-compact]),
+.lobe-agent-tool[data-compact] {
+  --lobe-agent-compact: 1;
+}
+:is(.lobe-agent-tool[data-compact], .lobe-agent-thinking:has(.lobe-agent-thinking__scroll[data-compact]))
+  :is(.lobe-accordion__header) {
+  background: transparent;
+}
+:is(.lobe-agent-tool[data-compact], .lobe-agent-thinking:has(.lobe-agent-thinking__scroll[data-compact]))
+  .lobe-accordion__trigger {
+  padding-block: 1px;
+  padding-inline: 0;
+  font-size: 12px;
+}
+.lobe-agent-tool[data-compact] .lobe-accordion__action {
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+
+/* ToolCall title: "<action> <keyword>" on one line. */
+.lobe-agent-tool__inspector {
+  min-width: 0;
+}
+.lobe-agent-tool__title {
+  overflow: hidden;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  padding-block: 1px;
+  color: var(--lobe-color-text-description);
+  white-space: nowrap;
+}
+.lobe-agent-tool__title[data-aborted] {
+  color: var(--lobe-color-text-quaternary);
+}
+.lobe-agent-tool__label {
+  flex: none;
+}
+.lobe-agent-tool__title[data-compact]:not([data-aborted]) .lobe-agent-tool__label {
+  font-weight: 500;
+  color: var(--lobe-color-text);
+}
+.lobe-agent-tool__keyword {
+  overflow: hidden;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--lobe-font-family-code);
+  font-size: 12px;
+  color: var(--lobe-color-text-tertiary);
+  text-overflow: ellipsis;
+}
+.lobe-agent-tool__title[data-compact] .lobe-agent-tool__keyword {
+  padding-block: 1px;
+  padding-inline: 5px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--lobe-color-text-secondary);
+  background-color: var(--lobe-color-fill-tertiary);
+  border-radius: 4px;
+}
+.lobe-agent-tool__time {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Hover actions: the pressed debug toggle and the danger delete. */
+.lobe-agent-tool .el-action-icon[data-active] {
+  color: var(--lobe-color-text);
+  background: var(--lobe-color-fill-secondary);
+}
+.lobe-agent-tool .el-action-icon[data-danger]:hover {
+  color: var(--lobe-color-error);
+  background: var(--lobe-color-error-bg);
+}
+
+/* Details */
+.lobe-agent-tool__block {
+  overflow: hidden;
+}
+.lobe-agent-tool__block .lobe-summary-divider {
+  margin-block: 0;
+}
+.lobe-agent-tool__args {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-block: 4px;
+  padding-inline: 16px;
+}
+.lobe-agent-tool__arg {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.lobe-agent-tool__block[data-wrap] .lobe-agent-tool__arg {
+  overflow: visible;
+  align-items: flex-start;
+}
+.lobe-agent-tool__arg-key {
+  display: flex;
+  flex: none;
+  width: 140px;
+  margin: 0;
+  padding-block: 4px;
+}
+.lobe-agent-tool__arg-label {
+  display: block;
+  width: 100%;
+  color: var(--lobe-color-text-secondary);
+}
+.lobe-agent-tool__args[data-loading] .lobe-agent-tool__arg-label {
+  color: color-mix(in srgb, var(--lobe-color-text) 33%, transparent);
+}
+.lobe-agent-tool__arg-value {
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding-block: 4px;
+  padding-inline: 16px;
+}
+.lobe-agent-tool__arg-text {
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lobe-agent-tool__block[data-wrap] .lobe-agent-tool__arg-value {
+  align-items: flex-start;
+}
+.lobe-agent-tool__block[data-wrap] .lobe-agent-tool__arg-text {
+  flex: 1;
+  width: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lobe-agent-tool__arg-value > .el-action-icon {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.lobe-agent-tool__arg:is(:hover, :focus-within) .lobe-agent-tool__arg-value > .el-action-icon {
+  opacity: 1;
+}
+/* Touch screens cannot hover, so the button stays visible there. */
+@media (hover: none) {
+  .lobe-agent-tool__arg-value > .el-action-icon {
+    opacity: 1;
+  }
+}
+.lobe-agent-tool__code {
+  overflow: auto;
+  max-height: 300px;
+  margin: 0;
+  padding: 8px 16px;
+  font-family: var(--lobe-font-family-code);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lobe-color-text);
+  white-space: pre;
+}
+.lobe-agent-tool__block[data-wrap] .lobe-agent-tool__code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lobe-agent-tool__debug .lobe-agent-tool__code {
+  max-height: 240px;
+}
+.lobe-agent-tool__note {
+  padding-block: 8px;
+  padding-inline: 6px;
+}
+.lobe-agent-tool__note > div {
+  color: var(--lobe-color-text-secondary);
+}
+.lobe-agent-tool__approval {
+  padding-inline: 4px;
+}
+.lobe-agent-tool__end .lobe-summary-divider {
+  margin-block: 8px 0;
+}

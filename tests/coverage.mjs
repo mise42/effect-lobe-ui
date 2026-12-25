@@ -58,10 +58,13 @@ function runtimeNames(file) {
 
 // Non-component runtime values need separate review; a new group cannot opt itself out of coverage.
 const helpers = new Set(['RangeValue', 'toast', 'Confirm', 'ConfirmAction', 'ConfirmActionError'])
+// Ported from the LobeChat app (lobehub/lobe-chat), which Lobe UI does not export; listed apart.
+const fromApp = new Set(['Thinking', 'ToolCall'])
+for (const name of fromApp) assert.ok(groups.some((g) => g.values.includes(name)), `复核应用组件 ${name}`)
 const adapted = new Set()
 for (const { values, upstream } of groups) {
   for (const name of values) {
-    if (helpers.has(name)) continue
+    if (helpers.has(name) || fromApp.has(name)) continue
     const id = upstream[name] ?? name
     assert(!adapted.has(id), `重复适配 ${id}`)
     adapted.add(id)
@@ -164,6 +167,7 @@ const output = `# @lobehub/ui ${upstream.version} 组件覆盖清单
 - 已适配子集仅指原生入口提供相应组件的部分行为，不代表全量 API 或状态兼容；未实现指未独立提供该上游组件。业务组合、演示、辅助类型不作分子。根 Icon 是通用控件；icons 资源逐项单列。
 - 子路径按 package.json exports 中固定的 .mjs 入口枚举。CSS、StyleX 常量、i18n 资源通配符和 ./es/* 深层模块映射不作额外组件入口；后者也能访问内部文件，本表不是所有可深导入文件的清单。
 
+- 另有 ${list([...fromApp])} 移植自 LobeChat 应用（lobehub/lobe-chat），Lobe UI 没有对应导出，不计入分子分母。
 - 根 Image 仅适配图片预览，原生名 ImagePreview。Confirm 对应 confirmModal 函数，toast 是消息构造器，均不另算组件。应用示例不计入覆盖。
 
 ## 根入口
