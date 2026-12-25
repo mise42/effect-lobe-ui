@@ -1,0 +1,47 @@
+#matrix > section > div > * {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+#matrix output {
+  display: block;
+  min-height: 1.5em;
+  margin-top: 8px;
+  font: 12px/1.5 ui-monospace, monospace;
+  color: var(--quiet);
+}
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 280px;
+  overflow: hidden;
+  background: var(--lobe-color-bg-layout);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stage.short {
+  height: 200px;
+}
+.scroll-frame {
+  position: relative;
+  height: 220px;
+}
+.scroll-frame .scroller {
+  height: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.scroll-frame .scroller p {
+  padding: 0 12px;
+  margin: 12px 0;
+}
+.header-stage {
+  position: relative;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}

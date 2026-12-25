@@ -1,0 +1,30 @@
+{
+  "title": "聊天输入与头部",
+  "exports": [
+    "ChatInputArea",
+    "ChatInputAreaInner",
+    "ChatInputActionBar",
+    "ChatSendButton",
+    "ChatHeader",
+    "ChatHeaderTitle",
+    "BackBottom"
+  ],
+  "upstream": {
+    "ChatInputArea": "chat/ChatInputArea",
+    "ChatInputAreaInner": "chat/ChatInputAreaInner",
+    "ChatInputActionBar": "chat/ChatInputActionBar",
+    "ChatSendButton": "chat/ChatSendButton",
+    "ChatHeader": "chat/ChatHeader",
+    "ChatHeaderTitle": "chat/ChatHeaderTitle",
+    "BackBottom": "chat/BackBottom"
+  },
+  "types": [
+    "ChatInputAreaProps",
+    "ChatInputAreaInnerProps",
+    "ChatInputActionBarProps",
+    "ChatSendButtonProps",
+    "ChatHeaderProps",
+    "ChatHeaderTitleProps",
+    "BackBottomProps"
+  ]
+}
